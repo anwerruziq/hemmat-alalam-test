@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <style>
+	header a, footer a {
+    color: #fff !important;
+}
+header a:hover, footer a:hover {
+    color: #ff6600 !important;
+}
+      /* Responsive hero section */
+     
+      .section-title h2.arabic-title {
+        font-weight: normal !important;
+  }
+      
+  main{
+	background-color: rgb(74, 77, 77);
+  }
+      .header { padding: 6px 0; 
+	         height: 85px;}
+      .header .container-xl { padding-top: 6px; padding-bottom: 6px; align-items:center; }
+      .header .logo img, .logo img { width:40px; margin-right:8px; top: auto; }
+      .site-title { font-size:1.3rem !important; font-weight:700; color:#fff !important; }
+      .navmenu.d-none.d-xl-flex ul { gap:20px; }
+      .menu-btn, #theme-toggle, #lang-toggle { width:36px; height:36px; font-size:1.1rem; }
+
+      @media (max-width: 1200px) {
+        .header .logo img { width:36px; }
+        .site-title { font-size:1.1rem !important; }
+        .navmenu.d-none.d-xl-flex ul { gap:16px; }
+      }
+      @media (max-width: 768px) {
+        .header { padding:6px 8px; }
+        .header .logo img { width:34px; }
+        .site-title { font-size:1rem !important; }
+        #theme-toggle, #lang-toggle { display:none; }
+        .menu-btn { font-size:1.4rem; }
+      }
+
+      /* نافذة جانبية للموبايل */
+      .offcanvas-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(30,30,30,0.7);
+        backdrop-filter: blur(16px);
+        z-index: 99999;
+        display: flex;
+        align-items: flex-start; /* raise content toward top */
+        justify-content: center;
+        padding-top: 8vh; /* small offset from top */
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .offcanvas-menu.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .offcanvas-content {
+        position: relative;
+        width: 80vw;
+        max-width: 340px;
+        min-height: 340px;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: scale(0.7);
+        transition: opacity 0.4s, transform 0.4s;
+      }
+      .offcanvas-menu.active .offcanvas-content {
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 0.4s, transform 0.4s;
+      }
+      .offcanvas-content ul.nav {
+        background: rgba(43, 41, 41, 0.85);
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+        padding: 32px 0;
+        width: 80vw;
+        max-width: 340px;
+      }
+      .offcanvas-content ul.nav li a {
+        color: #fff;
+        font-size: 1.3rem;
+        font-weight: 500;
+        padding: 12px 0;
+        text-align: center;
+        display: block;
+        transition: color 0.2s;
+      }
+
+  
+      /* Compact header styles: reduce header height, logo and control sizes */
+      .header { padding: 6px 0; }
+      .header .container-xl { padding-top: 6px; padding-bottom: 6px; align-items:center; }
+      .header .logo img, .logo img { width:40px; margin-right:8px; }
+      .site-title { font-size:1.3rem !important; font-weight:700; color:#fff !important; }
+      .navmenu.d-none.d-xl-flex ul { gap:20px; }
+      .menu-btn, #theme-toggle, #lang-toggle { width:36px; height:36px; font-size:1.1rem; }
+
+      @media (max-width: 1200px) {
+        .header .logo img { width:36px; }
+        .site-title { font-size:1.1rem !important; }
+        .navmenu.d-none.d-xl-flex ul { gap:16px; }
+      }
+      @media (max-width: 768px) {
+        .header { padding:6px 8px; }
+        .header .logo img { width:34px; }
+        .site-title { font-size:1rem !important; }
+        #theme-toggle, #lang-toggle { display:none; }
+        .menu-btn { font-size:1.4rem; }
+      }
+      .offcanvas-content #theme-toggle-mobile {
+        background: #23272b;
+        color: #ff6600;
+        border: 2px solid #ff6600;
+      }
+
+      /* Hero slider (background images) */
+    
+
+      /* Dark mode parity */
+      body.dark-mode .service-item {
+        background: #23272b !important;
+        color: #e0e0e0 !important;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      }
+      body.dark-mode .service-item h3,
+      body.dark-mode .service-item p {
+        color: #e0e0e0 !important;
+      }
+footer{
+	background-color: rgb(42, 46, 61);
+}
+      /* Footer social icons: icon-only appearance (no square boxes) */ 
+      .footer .social-links {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .footer .social-links a {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        transition: color 0.15s ease !important;
+        color: inherit !important;
+      }
+      /* Normalize glyph size and color across icon sets */
+      .footer .social-links a i,
+      .footer .social-links a .bx,
+      .footer .social-links a .fa,
+      .footer .social-links a .fab,
+      .footer .social-links a svg {
+        font-size: 2.0rem !important; /* slightly smaller per user */
+        line-height: 1 !important;
+        margin: 0 !important;
+        display: inline-block !important;
+        vertical-align: middle !important;
+        color: #fff !important;
+      }
+      .footer .social-links a:hover,
+      .footer .social-links a:focus {
+        color: #ff6600 !important;
+        background: transparent !important;
+        text-decoration: none !important;
+      }
+      /* Responsive adjustments: slightly smaller on narrow screens */
+      @media (max-width: 1200px) {
+        .service-item .icon i { font-size: 3rem !important; }
+        .footer .social-links a i,
+        .footer .social-links a .bx,
+        .footer .social-links a .fa,
+        .footer .social-links a svg { font-size: 1.9rem !important; }
+      }
+      @media (max-width: 768px) {
+        .service-item .icon i { font-size: 2.6rem !important; }
+        .footer .social-links a i,
+        .footer .social-links a .bx,
+        .footer .social-links a .fa,
+        .footer .social-links a svg { font-size: 1.6rem !important; }
+        .footer .social-links a { width: auto; height: auto; padding: 0; border-radius: 0; }
+      }
+
+      /* Ensure social anchors don't show box outlines or shadows so only icons are visible */
+      .footer .social-links a, .footer .social-links a:focus {
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+      /* Arabic font override */
+      body[dir='rtl'], .tahoma-arabic {
+        font-family: Tahoma, Arial, sans-serif !important;
+      }
+      /* Cards hover and centering */
+     
+
+      /* Floating Scroll-Top Button */
+     
+      /* Dark mode styles - مزيج أسود رمادي برتقالي */
+      body.dark-mode {
+        background: #181a1b !important;
+        color: #e0e0e0 !important;
+      }
+      /* In dark mode, only show the blurred translucent header when scrolled
+         (header receives .blur-effect via scroll listener). This mirrors light mode. */
+      body.dark-mode .header {
+        background: rgba(30,30,30,0) !important; /* transparent at top */
+        color: #fff !important;
+        transition: background 0.3s, backdrop-filter 0.3s;
+      }
+      body.dark-mode .header.blur-effect {
+        background: rgba(30,30,30,0.7) !important;
+        backdrop-filter: blur(12px);
+      }
+      body.dark-mode .site-title,
+      body.dark-mode .navmenu a,
+      body.dark-mode .footer,
+      body.dark-mode .footer a,
+      body.dark-mode .section-title h2,
+      body.dark-mode .section-title p {
+        color: #fff !important;
+      }
+      body.dark-mode .card {
+        background: #23272b !important;
+        color: #e0e0e0 !important;
+        border-bottom: 8px solid #ff6600 !important;
+      }
+      body.dark-mode .card h4,
+      body.dark-mode .card p {
+        color: #e0e0e0 !important;
+      }
+      body.dark-mode .btn,
+      body.dark-mode .btn-warning,
+      body.dark-mode .btn-outline-warning {
+        color: #fff !important;
+        background: #ff6600 !important;
+        border-color: #ff6600 !important;
+      }
+      body.dark-mode .service-item {
+        background: #23272b !important;
+        color: #e0e0e0 !important;
+        border-left: 6px solid #ff6600 !important;
+      }
+      body.dark-mode .service-item h3,
+      body.dark-mode .service-item p {
+        color: #e0e0e0 !important;
+      }
+      body.dark-mode .main {
+        background: #181a1b !important;
+      }
+      body.dark-mode .section {
+        background: #181a1b !important;
+       
+      }
+      body.dark-mode .footer {
+        background: #23272b !important;
+        color: #fff !important;
+        border-top: 4px solid #ff6600 !important;
+      }
+      body.dark-mode .footer-links a {
+        color: #ff6600 !important;
+      }
+      body.dark-mode .scroll-top {
+        background: #23272b !important;
+        color: #ff6600 !important;
+      }
+      /* Dark mode: keep social icons white and hover orange */
+      body.dark-mode .footer .social-links a {
+        color: #fff !important;
+      }
+      body.dark-mode .footer .social-links a:hover,
+      body.dark-mode .footer .social-links a:focus {
+        color: #ff6600 !important;
+      }
+      body.dark-mode .offcanvas-menu {
+        background: rgba(30,30,30,0.95);
+      }
+      body.dark-mode .offcanvas-content ul.nav {
+        background: #23272b;
+      }
+      body.dark-mode .offcanvas-content ul.nav li a {
+        color: #fff;
+      }
+      body.dark-mode .offcanvas-content ul.nav li a:hover {
+        color: #ff6600;
+      }
+      body.dark-mode #theme-toggle-mobile {
+        background: #23272b;
+        color: #ff6600;
+        border: 2px solid #ff6600;
+      }
+
+      /* Footer links: ensure consistent white color in both light and dark modes and orange hover */
+      /* Target the common footer link containers to avoid affecting other links */
+
+      footer {
+        padding: 60px;
+      }
+      footer, .footer, .footer-links {
+        color: #fff !important;
+      }
+      footer a, .footer a, .footer-links a, .footer .footer-links a {
+        color: #fff !important;
+        transition: color 0.15s ease;
+      }
+      footer a:hover, .footer a:hover, .footer-links a:hover, .footer .footer-links a:hover {
+        color: #ff6600 !important;
+      }
+      /* Specifically ensure the small footer link lists (in the columns) keep white text in dark mode */
+      body.dark-mode footer a, body.dark-mode .footer a, body.dark-mode .footer-links a {
+        color: #fff !important;
+      }
+      body.dark-mode footer a:hover, body.dark-mode .footer a:hover, body.dark-mode .footer-links a:hover {
+        color: #ff6600 !important;
+      }
+
+
+    </style>
+    <style>
+       .detail-hero{ background:#081e3a; color:#fff; padding:100px 0 80px; text-align:center; }
+        .detail-hero .hero-title{ font-size:54px; margin:0 0 40px; font-weight:700; }
+        .breadcrumb-nav{ color:#ff6600; font-weight:600; }
+        .breadcrumb-nav a{ color:#ff6600; text-decoration:none; }
+        .breadcrumb-sep{ color:#fff; margin:0 8px; }
+        .breadcrumb-current{ color:#fff; font-weight:600; }
+        .main-content{ background:#fff; padding:48px 0 80px; transition:background 0.3s; }
+        body.dark-mode .main-content, #mainContent[data-theme="dark"] {
+          background: #181a1b !important;
+        }
+        .section-heading{ font-size:22px; color:#444; margin-bottom:18px; }
+        .service-list{ list-style:none; padding:0; margin:0; }
+        .service-list li{ margin:14px 0; font-size:15px; color:#444; display:flex; align-items:center; gap:12px; }
+        .service-icon{ color:#ff6600; font-weight:700; font-size:18px; display:inline-block; width:26px; text-align:center; }
+        @media(max-width:768px){ .detail-hero .hero-title{ font-size:30px; } }
+        .main-content .container-xl .serv-img img{
+          height: 400px;
+          width: 450px;
+          border-radius: 10%;
+
+        }
+
+    </style>
+    <style>
+      /* Page-specific override: remove underlines from links on this detail page (strong !important to override inline or vendor CSS) */
+      a, a:link, a:visited { text-decoration: none !important; }
+      .footer a, .footer-links a, .footer .footer-links a, .footer .social-links a { text-decoration: none !important; }
+      .navmenu a, #mobile-menu .nav a, ul li a { text-decoration: none !important; }
+    </style>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Home</title>
+    <meta name="description" content>
+    <meta name="keywords" content>
+
+  <!-- Favicons: prefer local img/ files -->
+  <link href="img/favicon.svg" rel="icon">
+  <link href="img/favicon.svg" rel="apple-touch-icon">
+  <!-- PNG fallback for browsers that prefer raster favicons -->
+  <link href="/public/img/logo.png" rel="icon" type="image/png">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet">
+
+    <!-- Vendor CSS Files (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet">
+
+    <!-- Main CSS File -->
+    <link href="css/main.css" rel="stylesheet">
+    <style>
+      .header.blur-effect {
+        background: rgba(30, 30, 30, 0.7) !important;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+        transition: background 0.3s, backdrop-filter 0.3s;
+      }
+      /* VERY SPECIFIC FOOTER LINK OVERRIDE: remove any visible underline/border */
+      .footer-top .footer-links ul li a,
+      .footer-top .footer-about .footer-contact a,
+      .footer-top .footer-links ul li a:link,
+      .footer-top .footer-links ul li a:visited {
+        text-decoration: none !important;
+        border-bottom: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+      .footer-top .footer-links ul li {
+        border-bottom: none !important;
+      }
+    </style>
+
+    <!-- Boxicons CSS -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  </head>
+
+  <body class="index-page">
+
+  <header id="header" class="header fixed-top">
+      <div class="container-xl d-flex align-items-center justify-content-between">
+        <a href="/public/home.html" class="logo d-flex align-items-center" aria-label="Hemmat Alalam home">
+          <img src="/public/img/logo.png" alt="Hemmat Alalam logo" style="width:48px; margin-right:10px;" />
+          <span class="site-title" style="font-size:2rem; font-weight:bold; color:#fff;">Hemmat Alalam</span>
+        </a>
+        <nav id="navmenu" class="navmenu d-none d-xl-flex">
+          <ul class="d-flex gap-4 mb-0">
+            <li><a href="#hero" class="active">Home</a></li>
+            <li><a href="../nav/about.html">About</a></li>
+            <li><a href="../nav/Serveces.html">Services</a></li>
+            <li><a href="../nav/project.html">Projects</a></li>
+            <li><a href="../nav/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <!-- زر تبديل الوضع (للديسكتوب فقط) -->
+        <button id="theme-toggle" class="btn btn-outline-light ms-3 d-none d-xl-flex" style="border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:1.5rem;" title="Toggle dark/light mode">
+          <i id="theme-icon" class='bx bx-moon'></i>
+        </button>
+        <button id="lang-toggle" class="btn btn-outline-light ms-2 d-none d-xl-flex" style="border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:1.3rem;" title="Toggle Arabic/English">
+          <span id="lang-label" style="font-weight:bold;">AR</span>
+        </button>
+        <!-- زر الهامبرجر يفتح نافذة جانبية -->
+        <button class="menu-btn d-xl-none" id="menu-btn" style="background:none; border:none; color:#fff; font-size:2rem;">
+          <i class='bx bx-menu'></i>
+        </button>
+      </div>
+      <!-- نافذة جانبية للموبايل -->
+      <div id="mobile-menu" class="offcanvas-menu">
+        <div class="offcanvas-content">
+          <ul class="nav flex-column mt-5 gap-3">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="/nav/about.html">About</a></li>
+            <li><a href="nav/Serveces.html">Services</a></li>
+            <li><a href="nav/project.html">Projects</a></li>
+            <li><a href="nav/contact.html">Contact</a></li>
+          </ul>
+          <div class="d-flex justify-content-center mt-4 gap-2">
+            <button id="theme-toggle-mobile" class="btn btn-outline-light" style="border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:1.5rem;" title="Toggle dark/light mode">
+              <i id="theme-icon-mobile" class='bx bx-moon'></i>
+            </button>
+            <button id="lang-toggle-mobile" class="btn btn-outline-light" style="border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:1.3rem;" title="Toggle Arabic/English">
+              <span id="lang-label-mobile" style="font-weight:bold;">AR</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Hero Section -->
+      <section class="detail-hero">
+        <div class="container-xl">
+          <div class="hero-content">
+            <h1 class="hero-title" data-en="Transportation and Logistics Sector" data-ar="قطاع النقل واللوجستيات">Transportation and Logistics Sector</h1>
+            <nav class="breadcrumb-nav" aria-label="breadcrumb">
+              <a href="../home.html" data-en="Home" data-ar="الرئيسية">Home</a>
+              <span class="breadcrumb-sep">/</span>
+              <span class="breadcrumb-current" data-en="Service Details" data-ar="تفاصيل الخدمة">Service Details</span>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <section class="main-content">
+        <div class="container-xl">
+          <section class="main-content" id="mainContent" data-theme="light">
+
+            <h2 class="section-heading" data-ar="Transportation Services" data-en="خدمات النقل">Transportation Services</h2>
+
+            <!-- Restored checklist with check icons -->
+            <ul class="service-list" aria-label="Services checklist">
+              <li data-ar="Flat Bed Trailer" data-en="مقطورة مسطحة"><span class="service-icon">&#10003;</span> Flat Bed Trailer</li>
+              <li data-ar="Hydraulic Low Bed Trailer" data-en="مقطورة هيدروليكية منخفضة"><span class="service-icon">&#10003;</span> Hydraulic Low Bed Trailer</li>
+              <li data-ar="Boom Truck" data-en="شاحنة بوم"><span class="service-icon">&#10003;</span> Boom Truck</li>
+              <li data-ar="Dump Truck" data-en="شاحنة قلابة"><span class="service-icon">&#10003;</span> Dump Truck</li>
+              <li data-ar="Ambulance" data-en="سيارة إسعاف"><span class="service-icon">&#10003;</span> Ambulance</li>
+              <li data-ar="Coaster & Bus" data-en="كوستر وحافلة"><span class="service-icon">&#10003;</span> Coaster & Bus</li>
+            </ul>
+
+            <div class="cards-grid">
+              <article class="card" data-ar-title="Heavy Dump Truck" data-en-title="شاحنات قلابات ثقيلة">
+                <img src="/public/img/serve-img/img-1/serve-track (1).png" alt="truck-1">
+                <h3 class="card-title">Heavy Dump Truck</h3>
+                <p class="card-desc" data-ar="Reliable heavy dump trucks for construction logistics." data-en="شاحنات قلابة موثوقة لوجستيات الإنشاءات.">Reliable heavy dump trucks for construction logistics.</p>
+              </article>
+
+              <article class="card" data-ar-title="Off-road Mining Truck" data-en-title="شاحنات تعدين للطرق الوعرة">
+                <img src="/public/img/serve-img/img-1/serve-track (2).png" alt="truck-2">
+                <h3 class="card-title">Off-road Mining Truck</h3>
+                <p class="card-desc" data-ar="Designed for tough mining and earthmoving work." data-en="مصممة لأعمال التعدين والحفر الشاقة.">Designed for tough mining and earthmoving work.</p>
+              </article>
+
+
+              <article class="card" data-ar-title="Tipper Trucks" data-en-title="شاحنات التفريغ">
+                <img src="/public/img/serve-img/img-1/serve-track (4).png" alt="tipper">
+                <h3 class="card-title">Tipper Trucks</h3>
+                <p class="card-desc" data-ar="Versatile tippers for various payloads." data-en="شاحنات تفريغ متعددة الاستخدامات لأحمال مختلفة.">Versatile tippers for various payloads.</p>
+              </article>
+
+              <article class="card" data-ar-title="Medium Duty Truck" data-en-title="شاحنة متوسطة الحمل">
+                <img src="/public/img/serve-img/img-1/serve-track (5).png">
+                <h3 class="card-title">Medium Duty Truck</h3>
+                <p class="card-desc" data-ar="Perfect balance between capacity and maneuverability." data-en="التوازن المثالي بين السعة وسهولة المناورة.">Perfect balance between capacity and maneuverability.</p>
+              </article>
+
+            </div>
+          </div>
+
+          <style>
+            .cards-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+            .card{ background: #fff; border-radius:8px; overflow:hidden; box-shadow:0 6px 18px rgba(10,10,20,0.08); transition:transform .18s; }
+            .card img{ width:100%; height:180px; object-fit:cover; display:block; }
+            .card .card-title{ font-size:16px; margin:12px 16px 6px; color:#222; }
+            .card .card-desc{ font-size:13px; margin:0 16px 16px; color:#555; }
+            .card:hover{ transform:translateY(-6px); }
+            @media(max-width:992px){ .cards-grid{ grid-template-columns:repeat(2,1fr); } }
+            @media(max-width:576px){ .cards-grid{ grid-template-columns:1fr; } .card img{ height:220px } }
+
+            /* dark theme for main content */
+            #mainContent[data-theme="dark"]{ background:#0f1724; color:#e6eef9; }
+            #mainContent[data-theme="dark"] .card{ background:#0b1320; box-shadow:0 6px 18px rgba(0,0,0,0.5); }
+            #mainContent[data-theme="dark"] .card .card-title{ color:#f1f7ff }
+            #mainContent[data-theme="dark"] .card .card-desc{ color:#c9d6ea }
+          </style>
+        </section>
+
+        <!-- local controls removed: header buttons control translation and theme now -->
+        <!-- Removed duplicate serv-img block as requested -->
+        </div>
+      </section>
+
+    
+
+    </main>
+	
+
+    <footer id="footer" class="footer dark-background">
+
+      <div class="container footer-top">
+  <div class="row gy-4">
+          <div class="col-lg-4 col-md-6 footer-about">
+            <a href="/public/home.html" class="logo d-flex align-items-center" aria-label="Hemmat Alalam home" style="text-decoration:none !important; border-bottom:none !important;">
+              <img src="/public/img/logo.png" alt="Hemmat Alalam logo" style="width:38px; margin-right:8px;" />
+              <span class="sitename">Hemmat Alalam</span>
+            </a>
+            <div class="footer-contact pt-3">
+              <p>Kenya Plaza Building Third Floor - Apartment 17</p>
+              <p>Yemen - Aden - Al-Mualla</p>
+              <p class="mt-3"><strong>Phone:</strong><br> <span>+967 7808 777 07
+                  <br>+967 7808 777 08 <br>+967 02 2 4700 0<br>+967 02 2 4700
+                  1</span></p>
+              <p><strong>Email:</strong><br> <span><a
+                    href="mailto:info@hemmatalalam.com" style="text-decoration:none !important; border-bottom:none !important;">info@hemmatalalam.com</a>
+                  <a href="customer.services@hemmatalalam.com" style="text-decoration:none !important; border-bottom:none !important;">customer.services@hemmatalalam.com</a>
+                  </span></p>
+            </div>
+            <div class="social-links d-flex mt-4">
+              <a href target="_blank" style="text-decoration:none !important; border-bottom:none !important;"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="https://www.facebook.com/profile.php?id=61574279716539"
+                target="_blank" style="text-decoration:none !important; border-bottom:none !important;"><i class='bx bxl-facebook'></i></a>
+              <a href="https://www.instagram.com/hamat.al_alam/"
+                target="_blank" style="text-decoration:none !important; border-bottom:none !important;"><i class='bx bxl-instagram'></i></a>
+              <a href target="_blank" style="text-decoration:none !important; border-bottom:none !important;"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <!-- <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="#">Molestiae accusamus iure</a></li>
+            <li><a href="#">Excepturi dignissimos</a></li>
+        </ul>
+        </div> -->
+
+          <div class="col-lg-4 col-md-3 footer-links">
+            <h4>Our Services</h4>
+            <ul>
+              <li><a href="/public/home.html" class="lang-link" data-en="Home" data-ar="الرئيسية" style="text-decoration:none !important; border-bottom:none !important;">Home</a></li>
+              <li><a href="../nav/about.html" class="lang-link" data-en="About us" data-ar="من نحن" style="text-decoration:none !important; border-bottom:none !important;">About us</a></li>
+              <li><a href="../nav/Serveces.html" class="lang-link" data-en="Services" data-ar="خدماتنا" style="text-decoration:none !important; border-bottom:none !important;">Services</a></li>
+              <li><a href="../nav/project.html" class="lang-link" data-en="Projects" data-ar="المشاريع" style="text-decoration:none !important; border-bottom:none !important;">Projects</a></li>
+              <li><a href="../nav/contact.html" class="lang-link" data-en="Contact" data-ar="اتصل بنا" style="text-decoration:none !important; border-bottom:none !important;">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-3 footer-links">
+            <h4>Links</h4>
+            <ul>
+              <li><a href="about.html#stats-counter" style="text-decoration:none !important; border-bottom:none !important;">Stats</a></li>
+              <li><a href="about.html#testimonials" style="text-decoration:none !important; border-bottom:none !important;">Testimonials</a></li>
+              <li><a href="about.html#mission" style="text-decoration:none !important; border-bottom:none !important;">Our Mission</a></li>
+            </ul>
+
+          </div>
+
+          <!-- <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Nobis illum</h4>
+          <ul>
+            <li><a href="#">Ipsam</a></li>
+            <li><a href="#">Laudantium dolorum</a></li>
+            <li><a href="#">Dinera</a></li>
+          </ul>
+        </div> -->
+
+        </div>
+      </div>
+      <hr>
+
+      <div class="container copyright text-center mt-4">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">Hemmat
+            Alalam</strong> <span>All Rights Reserved</span></p>
+        <div class="credits">
+          Designed by <a href="" target="_blank" style="text-decoration:none !important; border-bottom:none !important;">AR.Coder</a>
+        </div>
+      </div>
+
+    </footer>
+
+    <!-- Scroll Top -->
+  </footer>
+
+  <!-- scroll-top yellow arrow removed per user request -->
+      </div>
+
+
+    <!-- Vendor JS Files -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/php-email-form/validate.js"></script>
+    <script src="vendor/aos/aos.js"></script>
+    <script src="vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+    <script src="vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="vendor/purecounter/purecounter_vanilla.js"></script>
+
+    <!-- Main JS File -->
+    <script src="js/main.js"></script>
+
+    <!-- Floating Scroll Top Button -->
+    
+    
+
+    <script>
+      (function(){
+
+    
+        const scrollBtn = document.getElementById('scroll-top');
+        if(!scrollBtn) return;
+        const showAfter = 120; // px scrolled before showing
+        let isVisible = false;
+        // simple throttle to reduce calls
+        let ticking = false;
+        function onScroll() {
+          if(!ticking) {
+            window.requestAnimationFrame(function() {
+              update();
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }
+
+        function update() {
+          try {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+            if(scrollTop > showAfter) {
+              if(!isVisible) {
+                scrollBtn.classList.remove('hide');
+                scrollBtn.classList.add('show');
+                isVisible = true;
+              }
+            } else {
+              if(isVisible) {
+                scrollBtn.classList.remove('show');
+                scrollBtn.classList.add('hide');
+                isVisible = false;
+              }
+            }
+          } catch(err) {
+            // if something goes wrong, ensure button stays hidden
+            scrollBtn.classList.remove('show');
+            scrollBtn.classList.add('hide');
+            isVisible = false;
+          }
+        }
+
+        // Initialize visibility after DOM and a small delay (handles deep-linked pages)
+        document.addEventListener('DOMContentLoaded', function(){
+          setTimeout(update, 60);
+        });
+
+        // Attach scroll handler
+        window.addEventListener('scroll', onScroll, {passive:true});
+
+        // click & keyboard
+        scrollBtn.addEventListener('click', function(e){
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        scrollBtn.addEventListener('keydown', function(e){
+          if(e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+
+        // ensure button is focusable for keyboard users
+        scrollBtn.setAttribute('tabindex','0');
+
+      })();
+    </script>
+
+      <script>
+        // Custom lightbox for portfolio images
+        (function(){
+          const lightbox = document.getElementById('custom-lightbox');
+          if(!lightbox) return;
+          const lbImg = lightbox.querySelector('img');
+          const lbClose = lightbox.querySelector('.lightbox-close');
+
+          function openLightbox(src, alt) {
+            lbImg.src = src;
+            lbImg.alt = alt || 'Project preview';
+            lightbox.classList.add('show');
+            lightbox.setAttribute('aria-hidden','false');
+            document.body.classList.add('lightbox-open');
+            // focus the close button for accessibility
+            lbClose.focus();
+          }
+
+          function closeLightbox() {
+            lightbox.classList.remove('show');
+            lightbox.setAttribute('aria-hidden','true');
+            document.body.classList.remove('lightbox-open');
+            // cleanup src after animation to release memory
+            setTimeout(()=> lbImg.src = '', 300);
+          }
+
+          // Delegate click on existing portfolio images
+          document.querySelectorAll('.portfolio-content img').forEach(img => {
+            img.addEventListener('click', function(e){
+              const src = this.closest('.portfolio-content')?.querySelector('img')?.getAttribute('src') || this.getAttribute('src');
+              openLightbox(src, this.getAttribute('alt'));
+            });
+            // make keyboard accessible
+            img.setAttribute('tabindex','0');
+            img.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); this.click(); } });
+          });
+
+          // close handlers
+          lbClose.addEventListener('click', closeLightbox);
+          lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLightbox(); });
+          document.addEventListener('keydown', function(e){ if(e.key==='Escape' && lightbox.classList.contains('show')) closeLightbox(); });
+
+        })();
+      </script>
+
+  </body>
+    <script>
+      window.addEventListener('scroll', function() {
+        var header = document.getElementById('header');
+        if(window.scrollY > 40) {
+          header.classList.add('blur-effect');
+        } else {
+          header.classList.remove('blur-effect');
+        }
+      });
+    </script>
+  <!-- Vendor JS Files (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>AOS.init();</script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+</script>
+<script>
+  // زر تبديل الوضع (ديسكتوب)
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+  // زر تبديل الوضع (موبايل)
+  const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+  const themeIconMobile = document.getElementById('theme-icon-mobile');
+
+  function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    // تحديث أيقونات وألوان الزرين
+    if(isDark) {
+      themeIcon.classList.remove('bx-moon');
+      themeIcon.classList.add('bx-sun');
+      themeToggle.classList.remove('btn-outline-light');
+      themeToggle.classList.add('btn-outline-dark');
+      themeIconMobile.classList.remove('bx-moon');
+      themeIconMobile.classList.add('bx-sun');
+      themeToggleMobile.classList.remove('btn-outline-light');
+      themeToggleMobile.classList.add('btn-outline-dark');
+    } else {
+      themeIcon.classList.remove('bx-sun');
+      themeIcon.classList.add('bx-moon');
+      themeToggle.classList.remove('btn-outline-dark');
+      themeToggle.classList.add('btn-outline-light');
+      themeIconMobile.classList.remove('bx-sun');
+      themeIconMobile.classList.add('bx-moon');
+      themeToggleMobile.classList.remove('btn-outline-dark');
+      themeToggleMobile.classList.add('btn-outline-light');
+    }
+  }
+  themeToggle.addEventListener('click', toggleTheme);
+  themeToggleMobile.addEventListener('click', toggleTheme);
+
+  // Language toggle
+  const langToggle = document.getElementById('lang-toggle');
+  const langLabel = document.getElementById('lang-label');
+  const langToggleMobile = document.getElementById('lang-toggle-mobile');
+  const langLabelMobile = document.getElementById('lang-label-mobile');
+  let isArabic = false;
+  function setLanguage(ar) {
+    isArabic = ar;
+    // Header site title
+    var siteTitle = document.querySelector('.site-title');
+    if(siteTitle) {
+      siteTitle.textContent = ar ? 'همة العالم' : 'Hemmat Alalam';
+      siteTitle.classList.toggle('tahoma-arabic', ar);
+      siteTitle.classList.toggle('arabic-title', ar);
+    }
+    // Header nav links
+    const navLinks = document.querySelectorAll('.navmenu a');
+    const navLabels = ar ? ['الرئيسية','من نحن','الخدمات','المشاريع','اتصل بنا'] : ['Home','About','Services','Projects','Contact'];
+    navLinks.forEach((a,i) => {
+      if(navLabels[i]) {
+        a.textContent = navLabels[i];
+        a.classList.toggle('tahoma-arabic', ar);
+        a.classList.toggle('arabic-title', ar);
+      }
+    });
+    // Mobile menu nav links
+    const mobileLinks = document.querySelectorAll('#mobile-menu .nav li a');
+    mobileLinks.forEach((a,i) => {
+      if(navLabels[i]) {
+        a.textContent = navLabels[i];
+        a.classList.toggle('tahoma-arabic', ar);
+        a.classList.toggle('arabic-title', ar);
+      }
+    });
+    // Button label
+    langLabel.textContent = ar ? 'EN' : 'AR';
+    langLabelMobile.textContent = ar ? 'EN' : 'AR';
+  // لا تغير اتجاه الصفحة عند تبديل اللغة
+  document.body.dir = 'ltr';
+    // Change all main texts
+    document.querySelector('.site-title').textContent = ar ? 'همة العالم' : 'Hemmat Alalam';
+  var heroTitle = document.querySelector('.hero-title');
+  // Toggle hero and breadcrumb
+  if(heroTitle){
+    const en = heroTitle.getAttribute('data-en');
+    const arText = heroTitle.getAttribute('data-ar');
+    heroTitle.textContent = ar ? arText : en;
+    heroTitle.classList.toggle('tahoma-arabic', ar);
+  }
+  var breadcrumbHome = document.querySelector('.breadcrumb-nav a');
+  if(breadcrumbHome){
+    breadcrumbHome.textContent = ar ? breadcrumbHome.getAttribute('data-ar') : breadcrumbHome.getAttribute('data-en');
+    breadcrumbHome.classList.toggle('tahoma-arabic', ar);
+  }
+  var breadcrumbCurrent = document.querySelector('.breadcrumb-current');
+  if(breadcrumbCurrent){
+    breadcrumbCurrent.textContent = ar ? breadcrumbCurrent.getAttribute('data-ar') : breadcrumbCurrent.getAttribute('data-en');
+    breadcrumbCurrent.classList.toggle('tahoma-arabic', ar);
+  }
+
+  // Toggle section heading
+  document.querySelectorAll('#mainContent [data-en]').forEach(el=>{
+    // skip header/nav already handled
+    if(el.classList && (el.classList.contains('site-title')|| el.classList.contains('nav-link'))) return;
+    el.textContent = ar ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    el.classList.toggle('tahoma-arabic', ar);
+  });
+
+  // Toggle checklist items
+  document.querySelectorAll('.service-list li').forEach(li=>{
+    if(li.hasAttribute('data-en')){
+      li.lastChild && li.lastChild.nodeType===3 && li.removeChild(li.lastChild); // remove trailing text node if present
+      li.innerHTML = '<span class="service-icon">&#10003;</span> ' + (ar ? li.getAttribute('data-ar') : li.getAttribute('data-en'));
+      li.classList.toggle('tahoma-arabic', ar);
+    }
+  });
+
+  // Toggle card titles and descriptions
+  document.querySelectorAll('#mainContent .card').forEach(card=>{
+    const title = card.querySelector('.card-title');
+    const desc = card.querySelector('.card-desc');
+    if(title) title.textContent = ar ? card.getAttribute('data-ar-title') : card.getAttribute('data-en-title');
+    if(desc) desc.textContent = ar ? desc.getAttribute('data-ar') : desc.getAttribute('data-en');
+    card.classList.toggle('tahoma-arabic', ar);
+  });
+ 
+    // Footer
+    document.querySelector('.footer-about .sitename').textContent = ar ? 'همة العالم' : 'Hemmat Alalam';
+    
+    document.querySelector('.footer-about .sitename').classList.toggle('tahoma-arabic', ar);
+    document.querySelector('.footer-contact strong').textContent = ar ? 'هاتف:' : 'Phone:';
+    document.querySelector('.footer-contact strong').classList.toggle('tahoma-arabic', ar);
+    document.querySelector('.footer-contact a').textContent = ar ? 'info@hemmatalalam.com' : 'info@hemmatalalam.com';
+    
+    
+    
+    // Footer links
+    var footerLinksTitles = document.querySelectorAll('.footer-links h4');
+    if(footerLinksTitles.length) {
+      footerLinksTitles[0].textContent = ar ? 'خدماتنا' : 'Our Services';
+      footerLinksTitles[0].classList.toggle('tahoma-arabic', ar);
+      if(footerLinksTitles[1]) {
+        footerLinksTitles[1].textContent = ar ? 'روابط' : 'Links';
+        footerLinksTitles[1].classList.toggle('tahoma-arabic', ar);
+      }
+    }
+    var footerLinks = document.querySelectorAll('.footer-links ul li a');
+    if(footerLinks.length >= 8) {
+      if(ar) {
+        footerLinks[0].textContent = 'الرئيسية';
+        footerLinks[1].textContent = 'من نحن';
+        footerLinks[2].textContent = 'الخدمات';
+        footerLinks[3].textContent = 'المشاريع';
+        footerLinks[4].textContent = 'اتصل بنا';
+        footerLinks[5].textContent = 'الإحصائيات';
+        footerLinks[6].textContent = 'آراء العملاء';
+        footerLinks[7].textContent = 'مهمتنا';
+      } else {
+        footerLinks[0].textContent = 'Home';
+        footerLinks[1].textContent = 'About us';
+        footerLinks[2].textContent = 'Services';
+        footerLinks[3].textContent = 'projects';
+        footerLinks[4].textContent = 'contact';
+        footerLinks[5].textContent = 'Stats';
+        footerLinks[6].textContent = 'Testimonials';
+        footerLinks[7].textContent = 'Our Mission';
+      }
+    }
+    // حقوق النشر
+    var copyright = document.querySelector('.copyright p');
+    if(copyright) {
+      copyright.innerHTML = ar ? '© <span> </span> <strong class=" sitename tahoma-arabic"> جميع الحقوق محفوظة   <span>همة العالم  </span></strong>' : '© <span>Copyright</span> <strong class="px-1 sitename">Hemmat Alalam</strong> <span>All Rights Reserved</span>';
+    }
+    var credits = document.querySelector('.credits');
+    if(credits) {
+      credits.innerHTML = ar ? 'تصميم <a href="https://www.behance.net/Ebrahim_Abdulhabeb" target="_blank">AR.Coder</a>' : 'Designed by <a href="https://www.behance.net/Ebrahim_Abdulhabeb" target="_blank">AR.Coder</a>';
+    }
+    // Font family
+    document.body.style.fontFamily = ar ? 'Tahoma, Arial, sans-serif' : '';
+  }
+  langToggle.addEventListener('click', function(){ setLanguage(!isArabic); });
+  langToggleMobile.addEventListener('click', function(){ setLanguage(!isArabic); });
+
+  // نافذة الموبايل الجانبية
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const closeMenu = document.getElementById('close-menu'); // may be null if removed
+  menuBtn.addEventListener('click', function() {
+    mobileMenu.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+  if(closeMenu) {
+    closeMenu.addEventListener('click', function() {
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  }
+  // إغلاق النافذة عند الضغط خارجها
+  mobileMenu.addEventListener('click', function(e) {
+    if(e.target === mobileMenu) {
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Hero slider rotation (no per-slide messages)
+  (function() {
+    const slides = Array.from(document.querySelectorAll('.hero-slide'));
+    if(!slides.length) return;
+    let idx = slides.findIndex(s => s.classList.contains('show'));
+    if(idx === -1) idx = 0;
+    setInterval(() => {
+      slides[idx].classList.remove('show');
+      idx = (idx + 1) % slides.length;
+      slides[idx].classList.add('show');
+    }, 5000);
+  })();
+</script>
+<script>
+  // Bridge header theme/lang toggles to the mainContent cards and checklist
+  (function(){
+    const headerLang = document.getElementById('lang-toggle');
+    const headerLangMobile = document.getElementById('lang-toggle-mobile');
+    const headerTheme = document.getElementById('theme-toggle');
+    const headerThemeMobile = document.getElementById('theme-toggle-mobile');
+    const mainContent = document.getElementById('mainContent');
+
+    function setMainLanguage(ar){
+      // heading
+      document.querySelectorAll('#mainContent    [data-en]').forEach(el=>{
+        el.textContent = ar ? (el.getAttribute('data-ar') || el.getAttribute('data-en')) : el.getAttribute('data-en');
+      });
+      // checklist
+      document.querySelectorAll('#mainContent .service-list li').forEach(li=>{
+        li.textContent = (ar ? li.getAttribute('data-ar') : li.getAttribute('data-en')) || li.textContent;
+        const icon = document.createElement('span'); icon.className='service-icon'; icon.innerHTML='&#10003;';
+        li.prepend(icon);
+      });
+      // cards
+      document.querySelectorAll('#mainContent .card').forEach(card=>{
+        const title = card.querySelector('.card-title');
+        const desc = card.querySelector('.card-desc');
+        if(title) title.textContent = ar ? (card.getAttribute('data-ar-title')||title.textContent) : (card.getAttribute('data-en-title')||title.textContent);
+        if(desc) desc.textContent = ar ? (desc.getAttribute('data-ar')||desc.textContent) : (desc.getAttribute('data-en')||desc.textContent);
+      });
+    }
+
+    function toggleMainTheme(){
+      const current = mainContent.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      mainContent.setAttribute('data-theme', next);
+    }
+
+    headerLang && headerLang.addEventListener('click', ()=>{ const ar = document.getElementById('lang-label').textContent === 'AR'; setMainLanguage(ar); });
+    headerLangMobile && headerLangMobile.addEventListener('click', ()=>{ const ar = document.getElementById('lang-label-mobile').textContent === 'AR'; setMainLanguage(ar); });
+    headerTheme && headerTheme.addEventListener('click', ()=>{ toggleMainTheme(); });
+    headerThemeMobile && headerThemeMobile.addEventListener('click', ()=>{ toggleMainTheme(); });
+  })();
+</script>
+<script>
+  // Remove or hide portfolio items with empty or broken images to avoid blank thumbnails
+  (function cleanupPortfolioImages(){
+    // Run after load to ensure image natural sizes are available
+    window.addEventListener('load', function(){
+      const items = document.querySelectorAll('.portfolio-item');
+      items.forEach(item => {
+        const img = item.querySelector('img');
+        if(!img) {
+          item.style.display = 'none';
+          return;
+        }
+        const src = (img.getAttribute('src') || '').trim();
+        if(!src) {
+          item.style.display = 'none';
+          return;
+        }
+        // Hide if image failed to load
+        img.addEventListener('error', function(){ item.style.display = 'none'; });
+        // On load, check for unusually small images (placeholders)
+        img.addEventListener('load', function(){
+          try {
+            if(typeof img.naturalWidth === 'number' && img.naturalWidth > 0 && img.naturalWidth < 20) {
+              item.style.display = 'none';
+            }
+          } catch(e) { /* ignore */ }
+        });
+        // As a final safety: if src points to an SVG placeholder filename that's empty, hide
+        if(/asset\s*11|asset\s*12|asset\s*13/i.test(src) && src.toLowerCase().endsWith('.svg')){
+          // allow SVGs if they have content, otherwise rely on load/error handlers
+        }
+      });
+    });
+  })();
+</script>
+<style>
+
+/* Final forceful override: remove any underline/line-like decorations from links (footer, nav, lists, social icons) */
+.footer-top .footer-links ul li a,
+.footer .footer-links ul li a,
+.footer a, .footer a:link, .footer a:visited, .footer a:hover, .footer a:focus,
+.footer-top .footer-about .footer-contact a,
+.navmenu a, #mobile-menu .nav a, ul li a {
+  text-decoration: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.footer a::after, .footer a::before,
+.footer .footer-links ul li a::after, .footer .footer-links ul li a::before,
+.navmenu a::after, .navmenu a::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Footer background image with blur + translucent tint.
+   Place your background image at /public/img/footer-bg.jpg or update the URL below. */
+#footer{ position:relative; overflow:hidden; }
+#footer::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: url('/public/img/main/hero-carousel6.webp');
+  background-size:cover;
+  background-position:center center;
+  filter: blur(6px) saturate(0.95);
+  transform:scale(1.04);
+  opacity:0.42; /* slightly stronger image opacity for visibility */
+  z-index:0;
+  pointer-events:none;
+}
+#footer::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(8,12,20,0.46); /* dark translucent tint */
+  z-index:1;
+  pointer-events:none;
+}
+#footer .container, #footer .container *{ position:relative; z-index:2; }
+
+</style>
+
+</style>
+
+</html>

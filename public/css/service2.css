@@ -1,0 +1,429 @@
+header a, footer a {
+    color: #fff !important;
+}
+header a:hover, footer a:hover {
+    color: #ff6600 !important;
+}
+      /* Responsive hero section */
+     
+      .section-title h2.arabic-title {
+        font-weight: normal !important;
+  }
+      
+  main{
+	background-color: rgb(74, 77, 77);
+  }
+      .header { padding: 6px 0; 
+	         height: 85px;}
+      .header .container-xl { padding-top: 6px; padding-bottom: 6px; align-items:center; }
+      .header .logo img, .logo img { width:40px; margin-right:8px; top: auto; }
+      .site-title { font-size:1.3rem !important; font-weight:700; color:#fff !important; }
+      .navmenu.d-none.d-xl-flex ul { gap:20px; }
+      .menu-btn, #theme-toggle, #lang-toggle { width:36px; height:36px; font-size:1.1rem; }
+
+      @media (max-width: 1200px) {
+        .header .logo img { width:36px; }
+        .site-title { font-size:1.1rem !important; }
+        .navmenu.d-none.d-xl-flex ul { gap:16px; }
+      }
+      @media (max-width: 768px) {
+        .header { padding:6px 8px; }
+        .header .logo img { width:34px; }
+        .site-title { font-size:1rem !important; }
+        #theme-toggle, #lang-toggle { display:none; }
+        .menu-btn { font-size:1.4rem; }
+      }
+
+      /* نافذة جانبية للموبايل */
+      .offcanvas-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(30,30,30,0.7);
+        backdrop-filter: blur(16px);
+        z-index: 99999;
+        display: flex;
+        align-items: flex-start; /* raise content toward top */
+        justify-content: center;
+        padding-top: 8vh; /* small offset from top */
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .offcanvas-menu.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .offcanvas-content {
+        position: relative;
+        width: 80vw;
+        max-width: 340px;
+        min-height: 340px;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: scale(0.7);
+        transition: opacity 0.4s, transform 0.4s;
+      }
+      .offcanvas-menu.active .offcanvas-content {
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 0.4s, transform 0.4s;
+      }
+      .offcanvas-content ul.nav {
+        background: rgba(43, 41, 41, 0.85);
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+        padding: 32px 0;
+        width: 80vw;
+        max-width: 340px;
+      }
+      .offcanvas-content ul.nav li a {
+        color: #fff;
+        font-size: 1.3rem;
+        font-weight: 500;
+        padding: 12px 0;
+        text-align: center;
+        display: block;
+        transition: color 0.2s;
+      }
+
+  
+      /* Compact header styles: reduce header height, logo and control sizes */
+      .header { padding: 6px 0; }
+      .header .container-xl { padding-top: 6px; padding-bottom: 6px; align-items:center; }
+      .header .logo img, .logo img { width:40px; margin-right:8px; }
+      .site-title { font-size:1.3rem !important; font-weight:700; color:#fff !important; }
+      .navmenu.d-none.d-xl-flex ul { gap:20px; }
+      .menu-btn, #theme-toggle, #lang-toggle { width:36px; height:36px; font-size:1.1rem; }
+
+      @media (max-width: 1200px) {
+        .header .logo img { width:36px; }
+        .site-title { font-size:1.1rem !important; }
+        .navmenu.d-none.d-xl-flex ul { gap:16px; }
+      }
+      @media (max-width: 768px) {
+        .header { padding:6px 8px; }
+        .header .logo img { width:34px; }
+        .site-title { font-size:1rem !important; }
+        #theme-toggle, #lang-toggle { display:none; }
+        .menu-btn { font-size:1.4rem; }
+      }
+      .offcanvas-content #theme-toggle-mobile {
+        background: #23272b;
+        color: #ff6600;
+        border: 2px solid #ff6600;
+      }
+
+      /* Hero slider (background images) */
+    
+
+      /* Dark mode parity */
+      body.dark-mode .service-item {
+        background: #23272b !important;
+        color: #e0e0e0 !important;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      }
+      body.dark-mode .service-item h3,
+      body.dark-mode .service-item p {
+        color: #e0e0e0 !important;
+      }
+footer{
+	background-color: rgb(42, 46, 61);
+}
+      /* Footer social icons: icon-only appearance (no square boxes) */ 
+      .footer .social-links {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .footer .social-links a {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        transition: color 0.15s ease !important;
+        color: inherit !important;
+      }
+      /* Normalize glyph size and color across icon sets */
+      .footer .social-links a i,
+      .footer .social-links a .bx,
+      .footer .social-links a .fa,
+      .footer .social-links a .fab,
+      .footer .social-links a svg {
+        font-size: 2.0rem !important; /* slightly smaller per user */
+        line-height: 1 !important;
+        margin: 0 !important;
+        display: inline-block !important;
+        vertical-align: middle !important;
+        color: #fff !important;
+      }
+      .footer .social-links a:hover,
+      .footer .social-links a:focus {
+        color: #ff6600 !important;
+        background: transparent !important;
+        text-decoration: none !important;
+      }
+      /* Responsive adjustments: slightly smaller on narrow screens */
+      @media (max-width: 1200px) {
+        .service-item .icon i { font-size: 3rem !important; }
+        .footer .social-links a i,
+        .footer .social-links a .bx,
+        .footer .social-links a .fa,
+        .footer .social-links a svg { font-size: 1.9rem !important; }
+      }
+      @media (max-width: 768px) {
+        .service-item .icon i { font-size: 2.6rem !important; }
+        .footer .social-links a i,
+        .footer .social-links a .bx,
+        .footer .social-links a .fa,
+        .footer .social-links a svg { font-size: 1.6rem !important; }
+        .footer .social-links a { width: auto; height: auto; padding: 0; border-radius: 0; }
+      }
+
+      /* Ensure social anchors don't show box outlines or shadows so only icons are visible */
+      .footer .social-links a, .footer .social-links a:focus {
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+      /* Arabic font override */
+      body[dir='rtl'], .tahoma-arabic {
+        font-family: Tahoma, Arial, sans-serif !important;
+      }
+      /* Cards hover and centering */
+     
+
+      /* Floating Scroll-Top Button */
+     
+      /* Dark mode styles - مزيج أسود رمادي برتقالي */
+      body.dark-mode {
+        background: #181a1b !important;
+        color: #e0e0e0 !important;
+      }
+      /* In dark mode, only show the blurred translucent header when scrolled
+         (header receives .blur-effect via scroll listener). This mirrors light mode. */
+      body.dark-mode .header {
+        background: rgba(30,30,30,0) !important; /* transparent at top */
+        color: #fff !important;
+        transition: background 0.3s, backdrop-filter 0.3s;
+      }
+      body.dark-mode .header.blur-effect {
+        background: rgba(30,30,30,0.7) !important;
+        backdrop-filter: blur(12px);
+      }
+      body.dark-mode .site-title,
+      body.dark-mode .navmenu a,
+      body.dark-mode .footer,
+      body.dark-mode .footer a,
+      body.dark-mode .section-title h2,
+      body.dark-mode .section-title p {
+        color: #fff !important;
+      }
+      body.dark-mode .card {
+        background: #23272b !important;
+        color: #e0e0e0 !important;
+        border-bottom: 8px solid #ff6600 !important;
+      }
+      body.dark-mode .card h4,
+      body.dark-mode .card p {
+        color: #e0e0e0 !important;
+      }
+      body.dark-mode .btn,
+      body.dark-mode .btn-warning,
+      body.dark-mode .btn-outline-warning {
+        color: #fff !important;
+        background: #ff6600 !important;
+        border-color: #ff6600 !important;
+      }
+      body.dark-mode .service-item {
+        background: #23272b !important;
+        color: #e0e0e0 !important;
+        border-left: 6px solid #ff6600 !important;
+      }
+      body.dark-mode .service-item h3,
+      body.dark-mode .service-item p {
+        color: #e0e0e0 !important;
+      }
+      body.dark-mode .main {
+        background: #181a1b !important;
+      }
+      body.dark-mode .section {
+        background: #181a1b !important;
+       
+      }
+      body.dark-mode .footer {
+        background: #23272b !important;
+        color: #fff !important;
+        border-top: 4px solid #ff6600 !important;
+      }
+      body.dark-mode .footer-links a {
+        color: #ff6600 !important;
+      }
+      body.dark-mode .scroll-top {
+        background: #23272b !important;
+        color: #ff6600 !important;
+      }
+      /* Dark mode: keep social icons white and hover orange */
+      body.dark-mode .footer .social-links a {
+        color: #fff !important;
+      }
+      body.dark-mode .footer .social-links a:hover,
+      body.dark-mode .footer .social-links a:focus {
+        color: #ff6600 !important;
+      }
+      body.dark-mode .offcanvas-menu {
+        background: rgba(30,30,30,0.95);
+      }
+      body.dark-mode .offcanvas-content ul.nav {
+        background: #23272b;
+      }
+      body.dark-mode .offcanvas-content ul.nav li a {
+        color: #fff;
+      }
+      body.dark-mode .offcanvas-content ul.nav li a:hover {
+        color: #ff6600;
+      }
+      body.dark-mode #theme-toggle-mobile {
+        background: #23272b;
+        color: #ff6600;
+        border: 2px solid #ff6600;
+      }
+
+      /* Footer links: ensure consistent white color in both light and dark modes and orange hover */
+      /* Target the common footer link containers to avoid affecting other links */
+
+      footer {
+        padding: 60px;
+      }
+      footer, .footer, .footer-links {
+        color: #fff !important;
+      }
+      footer a, .footer a, .footer-links a, .footer .footer-links a {
+        color: #fff !important;
+        transition: color 0.15s ease;
+      }
+      footer a:hover, .footer a:hover, .footer-links a:hover, .footer .footer-links a:hover {
+        color: #ff6600 !important;
+      }
+      /* Specifically ensure the small footer link lists (in the columns) keep white text in dark mode */
+      body.dark-mode footer a, body.dark-mode .footer a, body.dark-mode .footer-links a {
+        color: #fff !important;
+      }
+      body.dark-mode footer a:hover, body.dark-mode .footer a:hover, body.dark-mode .footer-links a:hover {
+        color: #ff6600 !important;
+      }
+
+
+   
+       .detail-hero{ background:#081e3a; color:#fff; padding:100px 0 80px; text-align:center; }
+        .detail-hero .hero-title{ font-size:54px; margin:0 0 40px; font-weight:700; }
+        .breadcrumb-nav{ color:#ff6600; font-weight:600; }
+        .breadcrumb-nav a{ color:#ff6600; text-decoration:none; }
+        .breadcrumb-sep{ color:#fff; margin:0 8px; }
+        .breadcrumb-current{ color:#fff; font-weight:600; }
+        .main-content{ background:#fff; padding:48px 0 80px; transition:background 0.3s; }
+        body.dark-mode .main-content, #mainContent[data-theme="dark"] {
+          background: #181a1b !important;
+        }
+        .section-heading{ font-size:22px; color:#444; margin-bottom:18px; }
+        .service-list{ list-style:none; padding:0; margin:0; }
+        .service-list li{ margin:14px 0; font-size:15px; color:#444; display:flex; align-items:center; gap:12px; }
+        .service-icon{ color:#ff6600; font-weight:700; font-size:18px; display:inline-block; width:26px; text-align:center; }
+        @media(max-width:768px){ .detail-hero .hero-title{ font-size:30px; } }
+        .main-content .container-xl .serv-img img{
+          height: 400px;
+          width: 450px;
+          border-radius: 10%;
+
+        }
+a, a:link, a:visited { text-decoration: none !important; }
+      .footer a, .footer-links a, .footer .footer-links a, .footer .social-links a { text-decoration: none !important; }
+      .navmenu a, #mobile-menu .nav a, ul li a { text-decoration: none !important; }
+
+       .header.blur-effect {
+        background: rgba(30, 30, 30, 0.7) !important;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+        transition: background 0.3s, backdrop-filter 0.3s;
+      }
+      /* VERY SPECIFIC FOOTER LINK OVERRIDE: remove any visible underline/border */
+      .footer-top .footer-links ul li a,
+      .footer-top .footer-about .footer-contact a,
+      .footer-top .footer-links ul li a:link,
+      .footer-top .footer-links ul li a:visited {
+        text-decoration: none !important;
+        border-bottom: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+      .footer-top .footer-links ul li {
+        border-bottom: none !important;
+      }
+      .cards-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+            .card{ background: #fff; border-radius:8px; overflow:hidden; box-shadow:0 6px 18px rgba(10,10,20,0.08); transition:transform .18s; }
+            .card img{ width:100%; height:180px; object-fit:cover; display:block; }
+            .card .card-title{ font-size:16px; margin:12px 16px 6px; color:#222; }
+            .card .card-desc{ font-size:13px; margin:0 16px 16px; color:#555; }
+            .card:hover{ transform:translateY(-6px); }
+            @media(max-width:992px){ .cards-grid{ grid-template-columns:repeat(2,1fr); } }
+            @media(max-width:576px){ .cards-grid{ grid-template-columns:1fr; } .card img{ height:220px } }
+
+            /* dark theme for main content */
+            #mainContent[data-theme="dark"]{ background:#0f1724; color:#e6eef9; }
+            #mainContent[data-theme="dark"] .card{ background:#0b1320; box-shadow:0 6px 18px rgba(0,0,0,0.5); }
+            #mainContent[data-theme="dark"] .card .card-title{ color:#f1f7ff }
+            #mainContent[data-theme="dark"] .card .card-desc{ color:#c9d6ea }
+
+            .footer-top .footer-links ul li a,
+.footer .footer-links ul li a,
+.footer a, .footer a:link, .footer a:visited, .footer a:hover, .footer a:focus,
+.footer-top .footer-about .footer-contact a,
+.navmenu a, #mobile-menu .nav a, ul li a {
+  text-decoration: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.footer a::after, .footer a::before,
+.footer .footer-links ul li a::after, .footer .footer-links ul li a::before,
+.navmenu a::after, .navmenu a::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Footer background image with blur + translucent tint.
+   Place your background image at /public/img/footer-bg.jpg or update the URL below. */
+#footer{ position:relative; overflow:hidden; }
+#footer::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: url('/public/img/main/hero-carousel6.webp');
+  background-size:cover;
+  background-position:center center;
+  filter: blur(6px) saturate(0.95);
+  transform:scale(1.04);
+  opacity:0.42; /* slightly stronger image opacity for visibility */
+  z-index:0;
+  pointer-events:none;
+}
+#footer::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(8,12,20,0.46); /* dark translucent tint */
+  z-index:1;
+  pointer-events:none;
+}
+#footer .container, #footer .container *{ position:relative; z-index:2; }

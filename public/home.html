@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <style>
+      /* Responsive hero section */
+      .hero-logo {
+        width: 220px;
+        margin-bottom: 2.5rem;
+        transition: width 0.3s;
+      }
+      .hero-title {
+        font-size: 4.5rem;
+        font-weight: bold;
+        color: #fff;
+        margin-bottom: 2rem;
+        transition: font-size 0.3s;
+      }
+      .hero-title.arabic-title {
+        font-weight: normal !important;
+  }
+      .section-title h2.arabic-title {
+        font-weight: normal !important;
+  }
+      
+      .hero-desc {
+        font-size: 1.3rem;
+  color: #fff !important;
+        max-width: 900px;
+        margin: 0 auto 2.5rem auto;
+        transition: font-size 0.3s;
+      }
+      .hero-btn {
+  border-radius: 30%;
+  font-size: 1.6rem;
+  padding: 1.2rem 3.5rem;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+  transition: font-size 0.3s, padding 0.3s, box-shadow 0.3s, border-radius 0.3s;
+      }
+      @media (max-width: 1200px) {
+        .hero-logo { width: 180px; }
+        .hero-title { font-size: 3.2rem; }
+        .hero-desc { font-size: 1.1rem; }
+        .hero-btn { font-size: 1.1rem; padding: 0.8rem 2.2rem; }
+      }
+      @media (max-width: 768px) {
+        .hero-logo { width: 120px; }
+        .hero-title { font-size: 1.9rem; }
+        .hero-desc { font-size: 0.95rem; }
+        .hero-btn { font-size: 1rem; padding: 0.6rem 1.5rem; }
+      }
+
+      /* نافذة جانبية للموبايل */
+      .offcanvas-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(30,30,30,0.7);
+        backdrop-filter: blur(16px);
+        z-index: 99999;
+        display: flex;
+        align-items: flex-start; /* raise content toward top */
+        justify-content: center;
+        padding-top: 8vh; /* small offset from top */
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .offcanvas-menu.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .offcanvas-content {
+        position: relative;
+        width: 80vw;
+        max-width: 340px;
+        min-height: 340px;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: scale(0.7);
+        transition: opacity 0.4s, transform 0.4s;
+      }
+      .offcanvas-menu.active .offcanvas-content {
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 0.4s, transform 0.4s;
+      }
+      .offcanvas-content ul.nav {
+        background: rgba(43, 41, 41, 0.85);
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+        padding: 32px 0;
+        width: 80vw;
+        max-width: 340px;
+      }
+      .offcanvas-content ul.nav li a {
+        color: #fff;
+        font-size: 1.3rem;
+        font-weight: 500;
+        padding: 12px 0;
+        text-align: center;
+        display: block;
+        transition: color 0.2s;
+      }
+
+  .hero-btn {
+    border-radius: 40px; /* pill */
+    font-size: 1.1rem;
+    padding: 0.8rem 2.6rem;
+    border: 2px solid #ff6600;
+    background: rgba(10,10,10,0.28); /* dark translucent */
+    color: #fff !important;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 6px 18px rgba(0,0,0,0.22);
+    transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    backdrop-filter: blur(4px);
+  }
+  .hero-btn:hover, .hero-btn:focus {
+    background: #ff6600 !important;
+    color: #0f1724 !important; /* dark text on orange */
+    transform: translateY(-2px);
+  }
+          .offcanvas-content ul.nav li a:hover {
+            color: #ff6600;
+          }
+
+      /* Compact header styles: reduce header height, logo and control sizes */
+      .header { padding: 6px 0; }
+      .header .container-xl { padding-top: 6px; padding-bottom: 6px; align-items:center; }
+      .header .logo img, .logo img { width:40px; margin-right:8px; }
+      .site-title { font-size:1.3rem !important; font-weight:700; color:#fff !important; }
+      .navmenu.d-none.d-xl-flex ul { gap:20px; }
+      .menu-btn, #theme-toggle, #lang-toggle { width:36px; height:36px; font-size:1.1rem; }
+
+      @media (max-width: 1200px) {
+        .header .logo img { width:36px; }
+        .site-title { font-size:1.1rem !important; }
+        .navmenu.d-none.d-xl-flex ul { gap:16px; }
+      }
+      @media (max-width: 768px) {
+        .header { padding:6px 8px; }
+        .header .logo img { width:34px; }
+        .site-title { font-size:1rem !important; }
+        #theme-toggle, #lang-toggle { display:none; }
+        .menu-btn { font-size:1.4rem; }
+      }
+      .offcanvas-content #theme-toggle-mobile {
+        background: #23272b;
+        color: #ff6600;
+        border: 2px solid #ff6600;
+      }
+
+      /* Hero slider (background images) */
+      .hero {
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-slider {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      .hero-slide {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center center;
+        opacity: 0;
+        transform: scale(1.05);
+        transition: opacity 1s ease, transform 1s ease;
+        filter: blur(4px) brightness(0.75);
+      }
+      .hero-slide.show {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .hero .container-fluid {
+        position: relative;
+        z-index: 2;
+      }
+      .hero .hero-title, .hero .hero-desc, .hero .hero-logo, .hero .hero-btn {
+        position: relative;
+        z-index: 3;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.55) 100%);
+        pointer-events: none;
+      }
+      .hero .hero-title {
+        text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      }
+
+      /* Services section icons: slightly larger per request */
+      .service-item .icon i {
+        font-size: 3.4rem !important; /* slightly larger (~54px) */
+        color: #6b7280; /* muted gray */
+        margin-bottom: 22px;
+        transition: font-size 0.15s ease;
+        line-height: 1;
+      }
+
+      /* Make service items look and size like the "Why Choose us" cards */
+      .service-item {
+        background: #ffffff;
+        padding: 22px 20px;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(15,23,36,0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.2s;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        min-height: 340px; /* approximate the choose-card height (image + content) */
+      }
+      .service-item .icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 72px;
+        height: 72px;
+        border-radius: 10px;
+        background: rgba(255,102,0,0.06);
+        margin-bottom: 18px;
+      }
+      .service-item h3 {
+        font-size: 1.05rem;
+        color: #222;
+        margin: 0 0 12px 0;
+        font-weight: 700;
+      }
+      .service-item p {
+        color: #555;
+        margin-bottom: 16px;
+        flex-grow: 1;
+      }
+      .service-item .readmore {
+        margin-top: 8px;
+      }
+      .service-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 22px 48px rgba(15,23,36,0.14);
+      }
+
+      /* Dark mode parity */
+      body.dark-mode .service-item {
+        background: #23272b !important;
+        color: #e0e0e0 !important;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      }
+      body.dark-mode .service-item h3,
+      body.dark-mode .service-item p {
+        color: #e0e0e0 !important;
+      }
+
+      /* Footer social icons: icon-only appearance (no square boxes) */ 
+      .footer .social-links {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .footer .social-links a {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        transition: color 0.15s ease !important;
+        color: inherit !important;
+      }
+      /* Normalize glyph size and color across icon sets */
+      .footer .social-links a i,
+      .footer .social-links a .bx,
+      .footer .social-links a .fa,
+      .footer .social-links a .fab,
+      .footer .social-links a svg {
+        font-size: 2.0rem !important; /* slightly smaller per user */
+        line-height: 1 !important;
+        margin: 0 !important;
+        display: inline-block !important;
+        vertical-align: middle !important;
+        color: #fff !important;
+      }
+      .footer .social-links a:hover,
+      .footer .social-links a:focus {
+        color: #ff6600 !important;
+        background: transparent !important;
+        text-decoration: none !important;
+      }
+      /* Responsive adjustments: slightly smaller on narrow screens */
+      @media (max-width: 1200px) {
+        .service-item .icon i { font-size: 3rem !important; }
+        .footer .social-links a i,
+        .footer .social-links a .bx,
+        .footer .social-links a .fa,
+        .footer .social-links a svg { font-size: 1.9rem !important; }
+      }
+      @media (max-width: 768px) {
+        .service-item .icon i { font-size: 2.6rem !important; }
+        .footer .social-links a i,
+        .footer .social-links a .bx,
+        .footer .social-links a .fa,
+        .footer .social-links a svg { font-size: 1.6rem !important; }
+        .footer .social-links a { width: auto; height: auto; padding: 0; border-radius: 0; }
+      }
+
+      /* Ensure social anchors don't show box outlines or shadows so only icons are visible */
+      .footer .social-links a, .footer .social-links a:focus {
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+      /* Arabic font override */
+      body[dir='rtl'], .tahoma-arabic {
+        font-family: Tahoma, Arial, sans-serif !important;
+      }
+      /* Cards hover and centering */
+      .row.g-4.justify-content-center {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: stretch;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+      }
+      .row.g-4.justify-content-center .card {
+        margin: 16px;
+        flex: 1 1 320px;
+        max-width: 370px;
+        min-width: 280px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .row.g-4.justify-content-center .card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      }
+
+      /* Floating Scroll-Top Button */
+      .scroll-top {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex; /* keep in flow so transitions work reliably */
+        align-items: center;
+        justify-content: center;
+        z-index: 2147483647; /* ensure it's above everything */
+        background: #ff6600;
+        color: #0f1724;
+        box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+        transition: transform 0.12s ease, opacity 0.18s ease;
+        cursor: pointer;
+        border: none;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .scroll-top i { font-size: 1.25rem; }
+      /* start hidden */
+      .scroll-top.hide { opacity: 0; transform: translateY(8px); pointer-events: none; }
+      .scroll-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+      /* slightly different appearance in dark mode */
+      body.dark-mode .scroll-top { background: #ff9a4d; color: #0f1724; }
+
+      /* Dark mode styles - مزيج أسود رمادي برتقالي */
+      body.dark-mode {
+        background: #181a1b !important;
+        color: #e0e0e0 !important;
+      }
+      body.dark-mode .header {
+        background: rgba(30,30,30,0.7) !important;
+        backdrop-filter: blur(12px);
+        color: #fff !important;
+      }
+      body.dark-mode .site-title,
+      body.dark-mode .navmenu a,
+      body.dark-mode .footer,
+      body.dark-mode .footer a,
+      body.dark-mode .section-title h2,
+      body.dark-mode .section-title p {
+        color: #fff !important;
+      }
+      body.dark-mode .card {
+        background: #23272b !important;
+        color: #e0e0e0 !important;
+        border-bottom: 8px solid #ff6600 !important;
+      }
+      body.dark-mode .card h4,
+      body.dark-mode .card p {
+        color: #e0e0e0 !important;
+      }
+      body.dark-mode .btn,
+      body.dark-mode .btn-warning,
+      body.dark-mode .btn-outline-warning {
+        color: #fff !important;
+        background: #ff6600 !important;
+        border-color: #ff6600 !important;
+      }
+      body.dark-mode .service-item {
+        background: #23272b !important;
+        color: #e0e0e0 !important;
+        border-left: 6px solid #ff6600 !important;
+      }
+      body.dark-mode .service-item h3,
+      body.dark-mode .service-item p {
+        color: #e0e0e0 !important;
+      }
+      body.dark-mode .main {
+        background: #181a1b !important;
+      }
+      body.dark-mode .section {
+        background: #181a1b !important;
+      }
+      body.dark-mode .footer {
+        background: #23272b !important;
+        color: #fff !important;
+        border-top: 4px solid #ff6600 !important;
+      }
+      body.dark-mode .footer-links a {
+        color: #ff6600 !important;
+      }
+      body.dark-mode .scroll-top {
+        background: #23272b !important;
+        color: #ff6600 !important;
+      }
+      /* Dark mode: keep social icons white and hover orange */
+      body.dark-mode .footer .social-links a {
+        color: #fff !important;
+      }
+      body.dark-mode .footer .social-links a:hover,
+      body.dark-mode .footer .social-links a:focus {
+        color: #ff6600 !important;
+      }
+      body.dark-mode .offcanvas-menu {
+        background: rgba(30,30,30,0.95);
+      }
+      body.dark-mode .offcanvas-content ul.nav {
+        background: #23272b;
+      }
+      body.dark-mode .offcanvas-content ul.nav li a {
+        color: #fff;
+      }
+      body.dark-mode .offcanvas-content ul.nav li a:hover {
+        color: #ff6600;
+      }
+      body.dark-mode #theme-toggle-mobile {
+        background: #23272b;
+        color: #ff6600;
+        border: 2px solid #ff6600;
+      }
+
+      /* Footer links: ensure consistent white color in both light and dark modes and orange hover */
+      /* Target the common footer link containers to avoid affecting other links */
+      footer, .footer, .footer-links {
+        color: #fff !important;
+      }
+      footer a, .footer a, .footer-links a, .footer .footer-links a {
+        color: #fff !important;
+        transition: color 0.15s ease;
+      }
+      footer a:hover, .footer a:hover, .footer-links a:hover, .footer .footer-links a:hover {
+        color: #ff6600 !important;
+      }
+      /* Specifically ensure the small footer link lists (in the columns) keep white text in dark mode */
+      body.dark-mode footer a, body.dark-mode .footer a, body.dark-mode .footer-links a {
+        color: #fff !important;
+      }
+      body.dark-mode footer a:hover, body.dark-mode .footer a:hover, body.dark-mode .footer-links a:hover {
+        color: #ff6600 !important;
+      }
+
+/* Choose cards: adapt to light/dark modes */
+.choose-cards .card {
+  background: #ffffff; /* default light */
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.choose-cards .card .p-4 h4, .choose-cards .card .p-4 p {
+  color: #333;
+}
+
+body.dark-mode .choose-cards .card {
+  background: #1f2933 !important; /* dark card bg */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+body.dark-mode .choose-cards .card .p-4 h4 {
+  color: #fff !important;
+}
+body.dark-mode .choose-cards .card .p-4 p {
+  color: #d1d5db !important;
+}
+
+/* Ensure card images keep contrast with dark bg: add subtle overlay */
+.choose-cards .card img {
+  display:block;
+}
+.choose-cards .card::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0; height: 220px;
+  pointer-events: none;
+}
+body.dark-mode .choose-cards .card::after {
+  background: linear-gradient(rgba(31,41,51,0.0), rgba(31,41,51,0.6));
+}
+
+/* Projects thumbnails: make images consistent with 10% radius and cropped preview */
+.portfolio-content {
+  overflow: hidden;
+  border-radius: 10% !important;
+}
+.portfolio-content img {
+  width: 100%;
+  height: 240px; /* slightly taller uniform height */
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, filter 0.25s ease;
+  cursor: pointer; /* indicate clickable */
+}
+.portfolio-content:hover img {
+  transform: scale(1.03) translateZ(0);
+  filter: saturate(1.05) contrast(1.02);
+}
+/* Custom lightbox overlay (animated enlargement + background blur) */
+.custom-lightbox {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2147483646;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.custom-lightbox.show {
+  display: flex;
+}
+.custom-lightbox .lightbox-inner {
+  max-width: 92%;
+  max-height: 88%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.custom-lightbox .lightbox-inner img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  transform: scale(0.92);
+  opacity: 0;
+  transition: transform 360ms cubic-bezier(.2,.9,.2,1), opacity 240ms ease;
+}
+.custom-lightbox.show .lightbox-inner img {
+  transform: scale(1);
+  opacity: 1;
+}
+/* close button */
+.custom-lightbox .lightbox-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  color: #0f1724;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+/* while lightbox is open, softly blur main content for non-supporting browsers */
+body.lightbox-open .main,
+body.lightbox-open header,
+body.lightbox-open footer {
+  filter: blur(6px) brightness(0.9);
+  transition: filter 200ms ease;
+}
+@media (max-width: 992px) {
+  .portfolio-content img { height: 200px; }
+}
+@media (max-width: 768px) {
+  .portfolio-content img { height: 140px; }
+}
+    </style>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Home</title>
+    <meta name="description" content>
+    <meta name="keywords" content>
+
+  <!-- Favicons: prefer local img/ files -->
+  <link href="img/favicon.svg" rel="icon">
+  <link href="img/favicon.svg" rel="apple-touch-icon">
+  <!-- PNG fallback for browsers that prefer raster favicons -->
+  <link href="img/logo-header.png" rel="icon" type="image/png">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet">
+
+    <!-- Vendor CSS Files (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet">
+
+    <!-- Main CSS File -->
+    <link href="css/main.css" rel="stylesheet">
+    <style>
+      .header.blur-effect {
+        background: rgba(30, 30, 30, 0.7) !important;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+        transition: background 0.3s, backdrop-filter 0.3s;
+      }
+    </style>
+
+    <!-- Boxicons CSS -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  </head>
+
+  <body class="index-page">
+
+  <header id="header" class="header fixed-top">
+      <div class="container-xl d-flex align-items-center justify-content-between">
+        <a href="index.html" class="logo d-flex align-items-center" aria-label="Hemmat Alalam home">
+          <img src="img/logo.png" alt="Hemmat Alalam logo" style="width:48px; margin-right:10px;" />
+          <span class="site-title" style="font-size:2rem; font-weight:bold; color:#fff;">Hemmat Alalam</span>
+        </a>
+        <nav id="navmenu" class="navmenu d-none d-xl-flex">
+          <ul class="d-flex gap-4 mb-0">
+            <li><a href="#hero" class="active">Home</a></li>
+            <li><a href="../nav/about.html">About</a></li>
+            <li><a href="../nav/Serveces.html">Services</a></li>
+            <li><a href="../nav/project.html">Projects</a></li>
+            <li><a href="../nav/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <!-- زر تبديل الوضع (للديسكتوب فقط) -->
+        <button id="theme-toggle" class="btn btn-outline-light ms-3 d-none d-xl-flex" style="border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:1.5rem;" title="Toggle dark/light mode">
+          <i id="theme-icon" class='bx bx-moon'></i>
+        </button>
+        <button id="lang-toggle" class="btn btn-outline-light ms-2 d-none d-xl-flex" style="border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:1.3rem;" title="Toggle Arabic/English">
+          <span id="lang-label" style="font-weight:bold;">AR</span>
+        </button>
+        <!-- زر الهامبرجر يفتح نافذة جانبية -->
+        <button class="menu-btn d-xl-none" id="menu-btn" style="background:none; border:none; color:#fff; font-size:2rem;">
+          <i class='bx bx-menu'></i>
+        </button>
+      </div>
+      <!-- نافذة جانبية للموبايل -->
+      <div id="mobile-menu" class="offcanvas-menu">
+        <div class="offcanvas-content">
+          <ul class="nav flex-column mt-5 gap-3">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="/nav/about.html">About</a></li>
+            <li><a href="nav/Serveces.html">Services</a></li>
+            <li><a href="nav/project.html">Projects</a></li>
+            <li><a href="nav/contact.html">Contact</a></li>
+          </ul>
+          <div class="d-flex justify-content-center mt-4 gap-2">
+            <button id="theme-toggle-mobile" class="btn btn-outline-light" style="border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:1.5rem;" title="Toggle dark/light mode">
+              <i id="theme-icon-mobile" class='bx bx-moon'></i>
+            </button>
+            <button id="lang-toggle-mobile" class="btn btn-outline-light" style="border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:1.3rem;" title="Toggle Arabic/English">
+              <span id="lang-label-mobile" style="font-weight:bold;">AR</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- Hero Section -->
+      <section id="hero" class="hero section d-flex align-items-center justify-content-center" style="min-height:80vh; background:rgba(0,0,0,0.5); text-align:center;">
+        <div class="hero-slider" aria-hidden="true">
+            <div class="hero-slide show" style="background-image:url('img/main/hero-carousel-3.webp');"></div>
+            <div class="hero-slide" style="background-image:url('img/main/hero-carousel-4.webp');"></div>
+            <div class="hero-slide" style="background-image:url('img/main/hero-carousel6.webp');"></div>
+        </div>
+
+        <div class="container-fluid" style="height:100vh; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+          <img src="img/logo.png" alt="Logo" class="hero-logo">
+          <h1 class="hero-title">Welcome to <br> <span> Hemmat Alalam</span></h1>
+          <p class="hero-desc">Your leading provider of high-quality heavy equipment and integrated solutions for construction and development projects. We offer the latest and most efficient machinery, backed by exceptional customer service and competitive pricing. We are committed to being your trusted partner in achieving the success of your projects with efficiency and professionalism.</p>
+          <a href="contact.html#name" class="btn btn-outline-warning btn-lg hero-btn">Contact Us</a>
+          <!-- hero subtitle removed per request to hide per-slide messages -->
+        </div>
+        <br>
+      </section>
+<br><br>
+      <section class="section">
+      <div class="container section-title" data-aos="fade-up">
+          <h2>Why Choose us</h2>
+          <p>Because we</p>
+        </div>
+            <div class="row g-4 justify-content-center choose-cards" style="margin-top:48px;">
+              <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="card shadow-lg border-0 rounded-4 overflow-hidden h-100">
+                  <img src="img/constructions1.webp" alt="Strong Partnerships" class="w-100" style="height:220px; object-fit:cover; border-bottom:8px solid #ffc107;">
+                  <div class="p-4">
+                    <h4 class="fw-bold mb-2" style="color:#333;">Strong Partnerships with Leading Companies</h4>
+                    <p style="color:#555;">Ongoing collaboration with top institutions and contractors in infrastructure and development projects</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="card shadow-lg border-0 rounded-4 overflow-hidden h-100">
+                  <img src="img/constructions3.webp" alt="Global Quality" class="w-100" style="height:220px; object-fit:cover; border-bottom:8px solid #17a2b8;">
+                  <div class="p-4">
+                    <h4 class="fw-bold mb-2" style="color:#333;">Global Quality Standards</h4>
+                    <p style="color:#555;">We are committed to delivering equipment that meets the highest international standards for efficiency and durability.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="card shadow-lg border-0 rounded-4 overflow-hidden h-100">
+                  <img src="img/constructions2.webp" alt="Leadership" class="w-100" style="height:220px; object-fit:cover; border-bottom:8px solid #ff6600;">
+                  <div class="p-4">
+                    <h4 class="fw-bold mb-2" style="color:#333;" data-en="Leadership in Heavy Equipment Supply" data-ar="القيادة في توريد المعدات الثقيلة">Leadership in Heavy Equipment Supply</h4>
+                    <p style="color:#555;" data-en="A history of success in providing the market with the best high-performance heavy equipment." data-ar="تاريخ من النجاح في توفير أفضل المعدات الثقيلة عالية الأداء للسوق.">A history of success in providing the market with the best high-performance heavy equipment.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="card shadow-lg border-0 rounded-4 overflow-hidden h-100">
+                  <img src="img/constructions4.webp" alt="A Long-Term Commitment to Excellence" class="w-100" style="height:220px; object-fit:cover; border-bottom:8px solid #28a745;">
+                  <div class="p-4">
+                    <h4 class="fw-bold mb-2" style="color:#333;" data-en="A Long-Term Commitment to Excellence" data-ar="التزام طويل الأمد بالتميز">A Long-Term Commitment to Excellence</h4>
+                    <p style="color:#555;" data-en="A legacy of quality and innovation that has made us the first choice for clients in the heavy equipment sector" data-ar="إرث من الجودة والابتكار جعلنا الخيار الأول للعملاء في قطاع المعدات الثقيلة">A legacy of quality and innovation that has made us the first choice for clients in the heavy equipment sector</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+      <!-- /Constructions Section -->
+
+      <!-- Services Section -->
+      <section id="services" class="services section light-background">
+
+        <!-- Section Title -->
+        <div class="container section-title" data-aos="fade-up">
+          <h2>Services</h2>
+          <p>We provide innovative and tailored solutions to grow your
+            business.</p>
+        </div><!-- End Section Title -->
+
+        <div class="container">
+
+          <div class="row gy-4">
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up"
+              data-aos-delay="100">
+              <div class="service-item  position-relative">
+                <div class="icon">
+                  <i class="fa-solid fa-truck-pickup"></i>
+                </div>
+
+                <h3>Transportation and Logistics Sector</h3>
+                <p>
+                  The company serves transportation and logistics companies in
+                  need of
+                  heavy equipment for cargo handling, loading, unloading, and
+                  arranging
+                  goods at logistics sites
+                </p>
+                <a href="Details/service-details (1).html"
+                  target="_blank" class="readmore stretched-link">See more <i
+                    class="bi bi-arrow-right"></i></a>
+              </div>
+            </div><!-- End Service Item -->
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up"
+              data-aos-delay="200">
+              <div class="service-item position-relative">
+                <div class="icon">
+                  <i class="fa-solid fa-snowplow"></i>
+                </div>
+                <h3>Civil Equipments & Lifting Equipment</h3>
+                <p>
+                  We supply premium-grade civil construction machinery and
+                  specialized lifting
+                  equipment – from cranes to excavators – engineered for
+                  durability,
+                  safety, and maximum productivity in infrastructure projects.
+                </p>
+                <a href="Details/service-details (2).html"
+                  target="_blank" class="readmore stretched-link">Read more <i
+                    class="bi bi-arrow-right"></i></a>
+              </div>
+            </div><!-- End Service Item -->
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up"
+              data-aos-delay="300">
+              <div class="service-item position-relative">
+                <div class="icon">
+                  <i class="fa-solid fa-dumpster"></i>
+                </div>
+                <h3>street cleaning trucks & Cleaning Materials</h3>
+                <p>
+                  Providing advanced street cleaning vehicles and eco-friendly
+                  cleaning materials to maintain urban hygiene,
+                  with solutions tailored for municipalities and facility
+                  management companies.
+                </p>
+                <a href="Details/service-details (3).html"
+                  target="_blank" class="readmore stretched-link">Read more <i
+                    class="bi bi-arrow-right"></i></a>
+              </div>
+            </div><!-- End Service Item -->
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up"
+              data-aos-delay="400">
+              <div class="service-item position-relative">
+                <div class="icon">
+                  <!-- <i class="fa-solid fa-ferry"></i> -->
+                  <i class="fa-solid fa-plug-circle-bolt"></i>
+                </div>
+                <h3>Supply of electricity generators - integrated energy
+                  solutions</h3>
+                <p>We provide our customers with generators powered by various
+                  fuel types
+                  (diesel, gasoline) from the world's most renowned brands,
+                  featuring intelligent control systems that ensure safe and
+                  stable operation.
+                  Our solutions are distinguished by their fuel efficiency,
+                  low noise levels, and easy maintenance.</p>
+                <a href="Details/service-details (4).html"
+                  target="_blank" class="readmore stretched-link">Read more <i
+                    class="bi bi-arrow-right"></i></a>
+              </div>
+            </div><!-- End Service Item -->
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up"
+              data-aos-delay="500">
+              <div class="service-item position-relative">
+                <div class="icon">
+                  <i class="fa-solid fa-road"></i>
+                </div>
+                <h3>Street Lights, Cat's Eyes Road Studs & Roadblocks. </h3>
+                <p>
+                  Complete road safety solutions including energy-efficient
+                  street lighting,
+                  high-visibility cat's eyes road studs, traffic barriers,
+                  and all essential road construction materials for modern
+                  infrastructure.
+                </p>
+                <a href="Details/service-details (5).html"
+                  target="_blank" class="readmore stretched-link">Read more <i
+                    class="bi bi-arrow-right"></i></a>
+              </div>
+            </div><!-- End Service Item -->
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up"
+              data-aos-delay="600">
+              <div class="service-item position-relative">
+                <div class="icon">
+                  <i class="fa-solid fa-gas-pump"></i>
+                </div>
+                <h3>Your Oil Solutions Provider</h3>
+                <p>
+                  The company specializes in importing and supplying
+                  high-quality engine oils for vehicles,
+                  heavy machinery, and generators to businesses across
+                  industries.
+                </p>
+                <a href="Details/service-details (6).html"
+                  target="_blank" class="readmore stretched-link">Read more <i
+                    class="bi bi-arrow-right"></i></a>
+              </div>
+            </div><!-- End Service Item -->
+
+            <!-- <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="700">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="fa-solid fa-oil-well"></i>
+              </div>
+              <h3>Mining and Extraction Sector</h3>
+              <p>
+                The company provides its services to mining and mineral extraction 
+                companies, supplying them with heavy equipment that meets their 
+                needs in drilling, exploration, and raw material transportation
+              </p>
+              <a href="service-details5.html" target="_blank" class="readmore stretched-link">Read more <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div> -->
+            <!-- End Service Item -->
+
+            <!-- <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="800">
+            <div class="service-item position-relative">
+              <div class="icon">
+                <i class="fa-solid fa-helmet-safety"></i>
+              </div>
+              <h3>Construction and Civil Engineering Sector</h3>
+              <p>
+                The company targets contractors and construction companies in need of 
+                heavy equipment for infrastructure projects and large-scale construction, 
+                such as roads, bridges, and buildings
+              </p>
+              <a href="service-details6.html" target="_blank" class="readmore stretched-link">Read more <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div> -->
+            <!-- End Service Item -->
+
+          </div>
+
+        </div>
+
+      </section>
+      <!-- /Services Section -->
+
+      <!-- Projects Section -->
+      <section id="projects" class="projects section">
+
+        <!-- Section Title -->
+        <div class="container section-title" data-aos="fade-up">
+          <h2>Projects</h2>
+          <p>
+            Every project we undertake reflects our commitment to excellence,
+            innovation,
+            and client satisfaction. From large-scale industrial installations
+            to customized power solutions,
+            our portfolio showcases the diversity and quality of our work.
+          </p>
+        </div><!-- End Section Title -->
+
+        <div class="container">
+
+          <div class="isotope-layout" data-default-filter="*"
+            data-layout="masonry" data-sort="original-order">
+
+            <!-- <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
+            <li data-filter="*" class="filter-active">All</li>
+            <li data-filter=".filter-remodeling">Remodeling</li>
+            <li data-filter=".filter-construction">Construction</li>
+            <li data-filter=".filter-repairs">Repairs</li>
+            <li data-filter=".filter-design">Design</li>
+          </ul>End Portfolio Filters -->
+
+            <div class="row gy-4 isotope-container" data-aos="fade-up"
+              data-aos-delay="200">
+
+              <div
+                class="col-lg-4 col-md-6 portfolio-item isotope-item filter-remodeling">
+                <div class="portfolio-content h-100">
+                  <img src="img/Asset 11.svg" class="img-fluid"
+                    alt>
+                  <div class="portfolio-info">
+                    <h4>Projects 1</h4>
+                    <p></p>
+                    <a href="assets/img/projects/Asset 11.svg" title="App 1"
+                      class="glightbox preview-link"><i
+                        class="bi bi-zoom-in"></i></a>
+
+                  </div>
+                </div>
+              </div><!-- End Portfolio Item -->
+
+              <div
+                class="col-lg-4 col-md-6 portfolio-item isotope-item filter-construction">
+                <div class="portfolio-content h-100">
+                  <img src="img/Asset 12.svg" class="img-fluid"
+                    alt>
+                  <div class="portfolio-info">
+                    <h4>Projects 1</h4>
+                    <p></p>
+                    <a href="assets/img/projects/Asset 12.svg" title="Product 1"
+                      class="glightbox preview-link"><i
+                        class="bi bi-zoom-in"></i></a>
+
+                  </div>
+                </div>
+              </div><!-- End Portfolio Item -->
+
+              <div
+                class="col-lg-4 col-md-6 portfolio-item isotope-item filter-repairs">
+                <div class="portfolio-content h-100">
+                  <img src="img/Asset 13.svg" class="img-fluid"
+                    alt>
+                  <div class="portfolio-info">
+                    <h4>Projects 1</h4>
+                    <p></p>
+                    <a href="assets/img/projects/Asset 13.svg"
+                      title="Branding 1" class="glightbox preview-link"><i
+                        class="bi bi-zoom-in"></i></a>
+
+                  </div>
+                </div>
+              </div><!-- End Portfolio Item -->
+
+              <div
+                class="col-lg-4 col-md-6 portfolio-item isotope-item filter-design">
+                <div class="portfolio-content h-100">
+                  <img src="img/Asset 14.svg" class="img-fluid"
+                    alt>
+                  <div class="portfolio-info">
+                    <h4>Projects 1</h4>
+                    <p></p>
+                    <a href="img/Asset 12.svg"
+                      title="Branding 1" class="glightbox preview-link"><i
+                        class="bi bi-zoom-in"></i></a>
+
+                  </div>
+                </div>
+              </div><!-- End Portfolio Item -->
+
+              <div
+                class="col-lg-4 col-md-6 portfolio-item isotope-item filter-remodeling">
+                <div class="portfolio-content h-100">
+                  <img src="img/Asset 15.svg" class="img-fluid"
+                    alt>
+                  <div class="portfolio-info">
+                    <h4>Projects 2</h4>
+                    <p></p>
+                    <a href="img/Asset 14.svg" title="App 2"
+                      class="glightbox preview-link"><i
+                        class="bi bi-zoom-in"></i></a>
+
+                  </div>
+                </div>
+              </div><!-- End Portfolio Item -->
+
+              <div
+                class="col-lg-4 col-md-6 portfolio-item isotope-item filter-construction">
+                <div class="portfolio-content h-100">
+                  <img src="img/Asset 16.svg" class="img-fluid"
+                    alt>
+                  <div class="portfolio-info">
+                    <h4>Projects 2</h4>
+                    <p></p>
+                    <a href="img/Asset 16.svg" title="Product 2"
+                      class="glightbox preview-link"><i
+                        class="bi bi-zoom-in"></i></a>
+
+                  </div>
+                </div>
+              </div><!-- End Portfolio Item -->
+
+              <div
+                class="col-lg-4 col-md-6 portfolio-item isotope-item filter-repairs">
+                <div class="portfolio-content h-100">
+                  <img src="img/Asset 17.svg" class="img-fluid"
+                    alt>
+                  <div class="portfolio-info">
+                    <h4>Projects 2</h4>
+                    <p></p>
+                    <a href="img/Asset 18.svg"
+                      title="Branding 2" class="glightbox preview-link"><i
+                        class="bi bi-zoom-in"></i></a>
+
+                  </div>
+                </div>
+              </div><!-- End Portfolio Item -->
+
+              <div
+                class="col-lg-4 col-md-6 portfolio-item isotope-item filter-design">
+                <div class="portfolio-content h-100">
+                  <img src="img/Asset 18.svg" class="img-fluid"
+                    alt>
+                  <div class="portfolio-info">
+                    <h4>Projects 2</h4>
+                    <p></p>
+                    <a href="assets/img/projects/Asset 18.svg"
+                      title="Branding 2" class="glightbox preview-link"><i
+                        class="bi bi-zoom-in"></i></a>
+
+                  </div>
+                </div>
+              </div><!-- End Portfolio Item -->
+
+            </div><!-- End Portfolio Container -->
+
+          </div>
+
+        </div>
+
+      </section>
+      <!-- /Projects Section -->
+
+    </section> 
+          <!-- /Get Started Section -->
+
+    </main>
+
+    <footer id="footer" class="footer dark-background">
+
+      <div class="container footer-top">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6 footer-about">
+            <a href="index.html" class="logo d-flex align-items-center" aria-label="Hemmat Alalam home">
+              <img src="img/logo.png" alt="Hemmat Alalam logo" style="width:38px; margin-right:8px;" />
+              <span class="sitename">Hemmat Alalam</span>
+            </a>
+            <div class="footer-contact pt-3">
+              <p>Kenya Plaza Building Third Floor - Apartment 17</p>
+              <p>Yemen - Aden - Al-Mualla</p>
+              <p class="mt-3"><strong>Phone:</strong><br> <span>+967 7808 777 07
+                  <br>+967 7808 777 08 <br>+967 02 2 4700 0<br>+967 02 2 4700
+                  1</span></p>
+              <p><strong>Email:</strong><br> <span><a
+                    href="mailto:info@hemmatalalam.com">info@hemmatalalam.com</a>
+                  <a href="customer.services@hemmatalalam.com">customer.services@hemmatalalam.com</a>
+                  </span></p>
+            </div>
+            <div class="social-links d-flex mt-4">
+              <a href target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="https://www.facebook.com/profile.php?id=61574279716539"
+                target="_blank"><i class='bx bxl-facebook'></i></a>
+              <a href="https://www.instagram.com/hamat.al_alam/"
+                target="_blank"><i class='bx bxl-instagram'></i></a>
+              <a href target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <!-- <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="#">Molestiae accusamus iure</a></li>
+            <li><a href="#">Excepturi dignissimos</a></li>
+        </ul>
+        </div> -->
+
+          <div class="col-lg-4 col-md-3 footer-links">
+            <h4>Our Services</h4>
+            <ul>
+              <li><a href="#hero" class="lang-link" data-en="Home" data-ar="الرئيسية">Home</a></li>
+              <li><a href="../nav/about.html" class="lang-link" data-en="About us" data-ar="من نحن">About us</a></li>
+              <li><a href="../nav/Serveces.html" class="lang-link" data-en="Services" data-ar="خدماتنا">Services</a></li>
+              <li><a href="../nav/project.html" class="lang-link" data-en="Projects" data-ar="المشاريع">Projects</a></li>
+              <li><a href="../nav/contact.html" class="lang-link" data-en="Contact" data-ar="اتصل بنا">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-3 footer-links">
+            <h4>Links</h4>
+            <ul>
+              <li><a href="about.html#stats-counter">Stats</a></li>
+              <li><a href="about.html#testimonials">Testimonials</a></li>
+              <li><a href="about.html#mission">Our Mission</a></li>
+            </ul>
+
+          </div>
+
+          <!-- <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Nobis illum</h4>
+          <ul>
+            <li><a href="#">Ipsam</a></li>
+            <li><a href="#">Laudantium dolorum</a></li>
+            <li><a href="#">Dinera</a></li>
+          </ul>
+        </div> -->
+
+        </div>
+      </div>
+
+      <div class="container copyright text-center mt-4">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">Hemmat
+            Alalam</strong> <span>All Rights Reserved</span></p>
+        <div class="credits">
+          Designed by <a href=""
+            target="_blank">AR.Coder</a>
+        </div>
+      </div>
+
+    </footer>
+
+    <!-- Scroll Top -->
+  </footer>
+
+  <!-- scroll-top yellow arrow removed per user request -->
+      </div>
+
+
+    <!-- Vendor JS Files -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/php-email-form/validate.js"></script>
+    <script src="vendor/aos/aos.js"></script>
+    <script src="vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+    <script src="vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="vendor/purecounter/purecounter_vanilla.js"></script>
+
+    <!-- Main JS File -->
+    <script src="js/main.js"></script>
+
+    <!-- Floating Scroll Top Button -->
+    <button id="scroll-top" class="scroll-top hide" aria-label="Scroll to top" title="Back to top">
+      <i class="fa-solid fa-up-long" aria-hidden="true"></i>
+    </button>
+
+    <!-- Custom Lightbox Overlay for Projects -->
+    <div id="custom-lightbox" class="custom-lightbox" role="dialog" aria-hidden="true" aria-label="Project image preview">
+      <div class="lightbox-inner">
+        <button class="lightbox-close" aria-label="Close preview">&times;</button>
+        <img src="" alt="Preview" />
+      </div>
+    </div>
+
+    <script>
+      (function(){
+        const scrollBtn = document.getElementById('scroll-top');
+        if(!scrollBtn) return;
+        const showAfter = 120; // px scrolled before showing
+        let isVisible = false;
+        // simple throttle to reduce calls
+        let ticking = false;
+        function onScroll() {
+          if(!ticking) {
+            window.requestAnimationFrame(function() {
+              update();
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }
+
+        function update() {
+          try {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+            if(scrollTop > showAfter) {
+              if(!isVisible) {
+                scrollBtn.classList.remove('hide');
+                scrollBtn.classList.add('show');
+                isVisible = true;
+              }
+            } else {
+              if(isVisible) {
+                scrollBtn.classList.remove('show');
+                scrollBtn.classList.add('hide');
+                isVisible = false;
+              }
+            }
+          } catch(err) {
+            // if something goes wrong, ensure button stays hidden
+            scrollBtn.classList.remove('show');
+            scrollBtn.classList.add('hide');
+            isVisible = false;
+          }
+        }
+
+        // Initialize visibility after DOM and a small delay (handles deep-linked pages)
+        document.addEventListener('DOMContentLoaded', function(){
+          setTimeout(update, 60);
+        });
+
+        // Attach scroll handler
+        window.addEventListener('scroll', onScroll, {passive:true});
+
+        // click & keyboard
+        scrollBtn.addEventListener('click', function(e){
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        scrollBtn.addEventListener('keydown', function(e){
+          if(e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+
+        // ensure button is focusable for keyboard users
+        scrollBtn.setAttribute('tabindex','0');
+
+      })();
+    </script>
+
+      <script>
+        // Custom lightbox for portfolio images
+        (function(){
+          const lightbox = document.getElementById('custom-lightbox');
+          if(!lightbox) return;
+          const lbImg = lightbox.querySelector('img');
+          const lbClose = lightbox.querySelector('.lightbox-close');
+
+          function openLightbox(src, alt) {
+            lbImg.src = src;
+            lbImg.alt = alt || 'Project preview';
+            lightbox.classList.add('show');
+            lightbox.setAttribute('aria-hidden','false');
+            document.body.classList.add('lightbox-open');
+            // focus the close button for accessibility
+            lbClose.focus();
+          }
+
+          function closeLightbox() {
+            lightbox.classList.remove('show');
+            lightbox.setAttribute('aria-hidden','true');
+            document.body.classList.remove('lightbox-open');
+            // cleanup src after animation to release memory
+            setTimeout(()=> lbImg.src = '', 300);
+          }
+
+          // Delegate click on existing portfolio images
+          document.querySelectorAll('.portfolio-content img').forEach(img => {
+            img.addEventListener('click', function(e){
+              const src = this.closest('.portfolio-content')?.querySelector('img')?.getAttribute('src') || this.getAttribute('src');
+              openLightbox(src, this.getAttribute('alt'));
+            });
+            // make keyboard accessible
+            img.setAttribute('tabindex','0');
+            img.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); this.click(); } });
+          });
+
+          // close handlers
+          lbClose.addEventListener('click', closeLightbox);
+          lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLightbox(); });
+          document.addEventListener('keydown', function(e){ if(e.key==='Escape' && lightbox.classList.contains('show')) closeLightbox(); });
+
+        })();
+      </script>
+
+  </body>
+    <script>
+      window.addEventListener('scroll', function() {
+        var header = document.getElementById('header');
+        if(window.scrollY > 40) {
+          header.classList.add('blur-effect');
+        } else {
+          header.classList.remove('blur-effect');
+        }
+      });
+    </script>
+  <!-- Vendor JS Files (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>AOS.init();</script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+</script>
+<script>
+  // زر تبديل الوضع (ديسكتوب)
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+  // زر تبديل الوضع (موبايل)
+  const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+  const themeIconMobile = document.getElementById('theme-icon-mobile');
+
+  function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    // تحديث أيقونات وألوان الزرين
+    if(isDark) {
+      themeIcon.classList.remove('bx-moon');
+      themeIcon.classList.add('bx-sun');
+      themeToggle.classList.remove('btn-outline-light');
+      themeToggle.classList.add('btn-outline-dark');
+      themeIconMobile.classList.remove('bx-moon');
+      themeIconMobile.classList.add('bx-sun');
+      themeToggleMobile.classList.remove('btn-outline-light');
+      themeToggleMobile.classList.add('btn-outline-dark');
+    } else {
+      themeIcon.classList.remove('bx-sun');
+      themeIcon.classList.add('bx-moon');
+      themeToggle.classList.remove('btn-outline-dark');
+      themeToggle.classList.add('btn-outline-light');
+      themeIconMobile.classList.remove('bx-sun');
+      themeIconMobile.classList.add('bx-moon');
+      themeToggleMobile.classList.remove('btn-outline-dark');
+      themeToggleMobile.classList.add('btn-outline-light');
+    }
+  }
+  themeToggle.addEventListener('click', toggleTheme);
+  themeToggleMobile.addEventListener('click', toggleTheme);
+
+  // Language toggle
+  const langToggle = document.getElementById('lang-toggle');
+  const langLabel = document.getElementById('lang-label');
+  const langToggleMobile = document.getElementById('lang-toggle-mobile');
+  const langLabelMobile = document.getElementById('lang-label-mobile');
+  let isArabic = false;
+  function setLanguage(ar) {
+    isArabic = ar;
+    // Header site title
+    var siteTitle = document.querySelector('.site-title');
+    if(siteTitle) {
+      siteTitle.textContent = ar ? 'همة العالم' : 'Hemmat Alalam';
+      siteTitle.classList.toggle('tahoma-arabic', ar);
+      siteTitle.classList.toggle('arabic-title', ar);
+    }
+    // Header nav links
+    const navLinks = document.querySelectorAll('.navmenu a');
+    const navLabels = ar ? ['الرئيسية','من نحن','الخدمات','المشاريع','اتصل بنا'] : ['Home','About','Services','Projects','Contact'];
+    navLinks.forEach((a,i) => {
+      if(navLabels[i]) {
+        a.textContent = navLabels[i];
+        a.classList.toggle('tahoma-arabic', ar);
+        a.classList.toggle('arabic-title', ar);
+      }
+    });
+    // Mobile menu nav links
+    const mobileLinks = document.querySelectorAll('#mobile-menu .nav li a');
+    mobileLinks.forEach((a,i) => {
+      if(navLabels[i]) {
+        a.textContent = navLabels[i];
+        a.classList.toggle('tahoma-arabic', ar);
+        a.classList.toggle('arabic-title', ar);
+      }
+    });
+    // Button label
+    langLabel.textContent = ar ? 'EN' : 'AR';
+    langLabelMobile.textContent = ar ? 'EN' : 'AR';
+  // لا تغير اتجاه الصفحة عند تبديل اللغة
+  document.body.dir = 'ltr';
+    // Change all main texts
+    document.querySelector('.site-title').textContent = ar ? 'همة العالم' : 'Hemmat Alalam';
+  var heroTitle = document.querySelector('.hero-title');
+  heroTitle.innerHTML = ar ? 'مرحبا بكم في<br><span>همة العالم</span>' : 'Welcome to <br> <span> Hemmat Alalam</span>';
+  heroTitle.classList.toggle('tahoma-arabic', ar);
+  heroTitle.classList.toggle('arabic-title', ar);
+    document.querySelector('.hero-desc').textContent = ar ? 'نحن المزود الرائد للمعدات الثقيلة عالية الجودة والحلول المتكاملة لمشاريع البناء والتطوير. نقدم أحدث وأكفأ الآليات، مدعومة بخدمة عملاء استثنائية وأسعار تنافسية. نلتزم بأن نكون شريككم الموثوق لتحقيق نجاح مشاريعكم بكفاءة واحترافية.' : 'Your leading provider of high-quality heavy equipment and integrated solutions for construction and development projects. We offer the latest and most efficient machinery, backed by exceptional customer service and competitive pricing. We are committed to being your trusted partner in achieving the success of your projects with efficiency and professionalism.';
+    document.querySelector('.hero-desc').classList.toggle('tahoma-arabic', ar);
+    document.querySelector('.hero-btn').textContent = ar ? 'اتصل بنا' : 'Contact Us';
+    document.querySelector('.hero-btn').classList.toggle('tahoma-arabic', ar);
+    // Why Choose Us section
+    var whyTitle = document.querySelectorAll('.section-title h2');
+    whyTitle.forEach(function(el){
+      el.textContent = ar ? 'لماذا نحن؟' : 'Why Choose us';
+      el.classList.toggle('tahoma-arabic', ar);
+      el.classList.toggle('arabic-title', ar);
+    });
+    var whyDesc = document.querySelectorAll('.section-title p');
+    whyDesc.forEach(function(el){
+      el.textContent = ar ? 'لأننا...' : 'Because we';
+      el.classList.toggle('tahoma-arabic', ar);
+    });
+    // Cards
+    var cards = document.querySelectorAll('.row.g-4.justify-content-center .card');
+    if(ar) {
+      if(cards[0]) {
+        cards[0].querySelector('h4').textContent = 'شراكات قوية مع الشركات الرائدة';
+        cards[0].querySelector('h4').classList.add('tahoma-arabic');
+        cards[0].querySelector('p').textContent = 'تعاون مستمر مع المؤسسات والمقاولين في مشاريع البنية التحتية والتطوير';
+        cards[0].querySelector('p').classList.add('tahoma-arabic');
+      }
+      if(cards[1]) {
+        cards[1].querySelector('h4').textContent = 'معايير جودة عالمية';
+        cards[1].querySelector('h4').classList.add('tahoma-arabic');
+        cards[1].querySelector('p').textContent = 'نلتزم بتقديم معدات تلبي أعلى المعايير الدولية للكفاءة والمتانة.';
+        cards[1].querySelector('p').classList.add('tahoma-arabic');
+      }
+      if(cards[2]) {
+        cards[2].querySelector('h4').textContent = 'الريادة في توريد المعدات الثقيلة';
+        cards[2].querySelector('h4').classList.add('tahoma-arabic');
+        cards[2].querySelector('p').textContent = 'تاريخ من النجاح في تزويد السوق بأفضل المعدات عالية الأداء.';
+        cards[2].querySelector('p').classList.add('tahoma-arabic');
+      }
+      if(cards[3]) {
+        cards[3].querySelector('h4').textContent = 'التزام طويل الأمد بالتميز';
+        cards[3].querySelector('h4').classList.add('tahoma-arabic');
+        cards[3].querySelector('p').textContent = 'إرث من الجودة والابتكار جعلنا الخيار الأول للعملاء في قطاع المعدات الثقيلة';
+        cards[3].querySelector('p').classList.add('tahoma-arabic');
+      }
+    } else {
+      if(cards[0]) {
+        cards[0].querySelector('h4').textContent = 'Strong Partnerships with Leading Companies';
+        cards[0].querySelector('h4').classList.remove('tahoma-arabic');
+        cards[0].querySelector('p').textContent = 'Ongoing collaboration with top institutions and contractors in infrastructure and development projects';
+        cards[0].querySelector('p').classList.remove('tahoma-arabic');
+      }
+      if(cards[1]) {
+        cards[1].querySelector('h4').textContent = 'Global Quality Standards';
+        cards[1].querySelector('h4').classList.remove('tahoma-arabic');
+        cards[1].querySelector('p').textContent = 'We are committed to delivering equipment that meets the highest international standards for efficiency and durability.';
+        cards[1].querySelector('p').classList.remove('tahoma-arabic');
+      }
+      if(cards[2]) {
+        cards[2].querySelector('h4').textContent = 'Leadership in Heavy Equipment Supply';
+        cards[2].querySelector('h4').classList.remove('tahoma-arabic');
+        cards[2].querySelector('p').textContent = 'A history of success in providing the market with the best high-performance heavy equipment.';
+        cards[2].querySelector('p').classList.remove('tahoma-arabic');
+      }
+      if(cards[3]) {
+        cards[3].querySelector('h4').textContent = 'A Long-Term Commitment to Excellence';
+        cards[3].querySelector('h4').classList.remove('tahoma-arabic');
+        cards[3].querySelector('p').textContent = 'A legacy of quality and innovation that has made us the first choice for clients in the heavy equipment sector';
+        cards[3].querySelector('p').classList.remove('tahoma-arabic');
+      }
+    }
+    // Services section
+    var servicesTitle = document.querySelector('#services .section-title h2');
+    if(servicesTitle) {
+      servicesTitle.textContent = ar ? 'الخدمات' : 'Services';
+      servicesTitle.classList.toggle('tahoma-arabic', ar);
+    }
+    var servicesDesc = document.querySelector('#services .section-title p');
+    if(servicesDesc) {
+      servicesDesc.textContent = ar ? 'نقدم حلولاً مبتكرة ومخصصة لتنمية أعمالكم.' : 'We provide innovative and tailored solutions to grow your business.';
+      servicesDesc.classList.toggle('tahoma-arabic', ar);
+    }
+    // Services items
+    var serviceItems = document.querySelectorAll('.service-item');
+    if(serviceItems.length >= 6) {
+      if(ar) {
+        serviceItems[0].querySelector('h3').textContent = 'قطاع النقل والخدمات اللوجستية';
+        serviceItems[0].querySelector('h3').classList.add('tahoma-arabic');
+        serviceItems[0].querySelector('p').textContent = 'تخدم الشركة شركات النقل والخدمات اللوجستية التي تحتاج إلى معدات ثقيلة لمناولة البضائع وتحميلها وتفريغها وترتيبها في مواقع الخدمات اللوجستية.';
+        serviceItems[0].querySelector('p').classList.add('tahoma-arabic');
+        serviceItems[1].querySelector('h3').textContent = 'معدات مدنية ومعدات الرفع';
+        serviceItems[1].querySelector('h3').classList.add('tahoma-arabic');
+        serviceItems[1].querySelector('p').textContent = 'نوفر آلات البناء المدنية عالية الجودة ومعدات الرفع المتخصصة – من الرافعات إلى الحفارات – مصممة للمتانة والسلامة والإنتاجية القصوى في مشاريع البنية التحتية.';
+        serviceItems[1].querySelector('p').classList.add('tahoma-arabic');
+        serviceItems[2].querySelector('h3').textContent = 'شاحنات تنظيف الشوارع ومواد التنظيف';
+        serviceItems[2].querySelector('h3').classList.add('tahoma-arabic');
+        serviceItems[2].querySelector('p').textContent = 'نوفر مركبات تنظيف الشوارع المتقدمة ومواد التنظيف الصديقة للبيئة للحفاظ على نظافة المدن، مع حلول مخصصة للبلديات وشركات إدارة المرافق.';
+        serviceItems[2].querySelector('p').classList.add('tahoma-arabic');
+        serviceItems[3].querySelector('h3').textContent = 'توريد مولدات الكهرباء - حلول طاقة متكاملة';
+        serviceItems[3].querySelector('h3').classList.add('tahoma-arabic');
+        serviceItems[3].querySelector('p').textContent = 'نوفر لعملائنا مولدات تعمل بأنواع وقود مختلفة (ديزل، بنزين) من أشهر العلامات التجارية العالمية، مزودة بأنظمة تحكم ذكية تضمن التشغيل الآمن والثابت. حلولنا تتميز بكفاءة استهلاك الوقود، انخفاض الضوضاء، وسهولة الصيانة.';
+        serviceItems[3].querySelector('p').classList.add('tahoma-arabic');
+        serviceItems[4].querySelector('h3').textContent = 'أعمدة الإنارة وعيون القطط وحواجز الطرق';
+        serviceItems[4].querySelector('h3').classList.add('tahoma-arabic');
+        serviceItems[4].querySelector('p').textContent = 'حلول متكاملة لسلامة الطرق تشمل أعمدة الإنارة الموفرة للطاقة، وعيون القطط عالية الوضوح، وحواجز المرور، وجميع مواد البناء الأساسية للبنية التحتية الحديثة.';
+        serviceItems[4].querySelector('p').classList.add('tahoma-arabic');
+        serviceItems[5].querySelector('h3').textContent = 'حلول الزيوت';
+        serviceItems[5].querySelector('h3').classList.add('tahoma-arabic');
+        serviceItems[5].querySelector('p').textContent = 'تتخصص الشركة في استيراد وتوريد زيوت المحركات عالية الجودة للمركبات والمعدات الثقيلة والمولدات للشركات في مختلف القطاعات.';
+        serviceItems[5].querySelector('p').classList.add('tahoma-arabic');
+      } else {
+        serviceItems[0].querySelector('h3').textContent = 'Transportation and Logistics Sector';
+        serviceItems[0].querySelector('h3').classList.remove('tahoma-arabic');
+        serviceItems[0].querySelector('p').textContent = 'The company serves transportation and logistics companies in need of heavy equipment for cargo handling, loading, unloading, and arranging goods at logistics sites';
+        serviceItems[0].querySelector('p').classList.remove('tahoma-arabic');
+        serviceItems[1].querySelector('h3').textContent = 'Civil Equipments & Lifting Equipment';
+        serviceItems[1].querySelector('h3').classList.remove('tahoma-arabic');
+        serviceItems[1].querySelector('p').textContent = 'We supply premium-grade civil construction machinery and specialized lifting equipment – from cranes to excavators – engineered for durability, safety, and maximum productivity in infrastructure projects.';
+        serviceItems[1].querySelector('p').classList.remove('tahoma-arabic');
+        serviceItems[2].querySelector('h3').textContent = 'street cleaning trucks & Cleaning Materials';
+        serviceItems[2].querySelector('h3').classList.remove('tahoma-arabic');
+        serviceItems[2].querySelector('p').textContent = 'Providing advanced street cleaning vehicles and eco-friendly cleaning materials to maintain urban hygiene, with solutions tailored for municipalities and facility management companies.';
+        serviceItems[2].querySelector('p').classList.remove('tahoma-arabic');
+        serviceItems[3].querySelector('h3').textContent = 'Supply of electricity generators - integrated energy solutions';
+        serviceItems[3].querySelector('h3').classList.remove('tahoma-arabic');
+        serviceItems[3].querySelector('p').textContent = 'We provide our customers with generators powered by various fuel types (diesel, gasoline) from the world\'s most renowned brands, featuring intelligent control systems that ensure safe and stable operation. Our solutions are distinguished by their fuel efficiency, low noise levels, and easy maintenance.';
+        serviceItems[3].querySelector('p').classList.remove('tahoma-arabic');
+        serviceItems[4].querySelector('h3').textContent = "Street Lights, Cat's Eyes Road Studs & Roadblocks. ";
+        serviceItems[4].querySelector('h3').classList.remove('tahoma-arabic');
+        serviceItems[4].querySelector('p').textContent = "Complete road safety solutions including energy-efficient street lighting, high-visibility cat's eyes road studs, traffic barriers, and all essential road construction materials for modern infrastructure.";
+        serviceItems[4].querySelector('p').classList.remove('tahoma-arabic');
+        serviceItems[5].querySelector('h3').textContent = 'Your Oil Solutions Provider';
+        serviceItems[5].querySelector('h3').classList.remove('tahoma-arabic');
+        serviceItems[5].querySelector('p').textContent = 'The company specializes in importing and supplying high-quality engine oils for vehicles, heavy machinery, and generators to businesses across industries.';
+        serviceItems[5].querySelector('p').classList.remove('tahoma-arabic');
+      }
+    }
+    // Projects section
+    var projectsTitle = document.querySelector('#projects .section-title h2');
+    if(projectsTitle) {
+      projectsTitle.textContent = ar ? 'المشاريع' : 'Projects';
+      projectsTitle.classList.toggle('tahoma-arabic', ar);
+    }
+    var projectsDesc = document.querySelector('#projects .section-title p');
+    if(projectsDesc) {
+      projectsDesc.textContent = ar ? 'كل مشروع نقوم به يعكس التزامنا بالتميز والابتكار ورضا العملاء. من التركيبات الصناعية واسعة النطاق إلى حلول الطاقة المخصصة، تعرض محفظتنا تنوع وجودة أعمالنا.' : 'Every project we undertake reflects our commitment to excellence, innovation, and client satisfaction. From large-scale industrial installations to customized power solutions, our portfolio showcases the diversity and quality of our work.';
+      projectsDesc.classList.toggle('tahoma-arabic', ar);
+    }
+    // Footer
+    document.querySelector('.footer-about .sitename').textContent = ar ? 'همة العالم' : 'Hemmat Alalam';
+    
+    document.querySelector('.footer-about .sitename').classList.toggle('tahoma-arabic', ar);
+    document.querySelector('.footer-contact strong').textContent = ar ? 'هاتف:' : 'Phone:';
+    document.querySelector('.footer-contact strong').classList.toggle('tahoma-arabic', ar);
+    document.querySelector('.footer-contact a').textContent = ar ? 'info@hemmatalalam.com' : 'info@hemmatalalam.com';
+    
+    
+    
+    // Footer links
+    var footerLinksTitles = document.querySelectorAll('.footer-links h4');
+    if(footerLinksTitles.length) {
+      footerLinksTitles[0].textContent = ar ? 'خدماتنا' : 'Our Services';
+      footerLinksTitles[0].classList.toggle('tahoma-arabic', ar);
+      if(footerLinksTitles[1]) {
+        footerLinksTitles[1].textContent = ar ? 'روابط' : 'Links';
+        footerLinksTitles[1].classList.toggle('tahoma-arabic', ar);
+      }
+    }
+    var footerLinks = document.querySelectorAll('.footer-links ul li a');
+    if(footerLinks.length >= 8) {
+      if(ar) {
+        footerLinks[0].textContent = 'الرئيسية';
+        footerLinks[1].textContent = 'من نحن';
+        footerLinks[2].textContent = 'الخدمات';
+        footerLinks[3].textContent = 'المشاريع';
+        footerLinks[4].textContent = 'اتصل بنا';
+        footerLinks[5].textContent = 'الإحصائيات';
+        footerLinks[6].textContent = 'آراء العملاء';
+        footerLinks[7].textContent = 'مهمتنا';
+      } else {
+        footerLinks[0].textContent = 'Home';
+        footerLinks[1].textContent = 'About us';
+        footerLinks[2].textContent = 'Services';
+        footerLinks[3].textContent = 'projects';
+        footerLinks[4].textContent = 'contact';
+        footerLinks[5].textContent = 'Stats';
+        footerLinks[6].textContent = 'Testimonials';
+        footerLinks[7].textContent = 'Our Mission';
+      }
+    }
+    // حقوق النشر
+    var copyright = document.querySelector('.copyright p');
+    if(copyright) {
+      copyright.innerHTML = ar ? '© <span> </span> <strong class=" sitename tahoma-arabic"> جميع الحقوق محفوظة   <span>همة العالم  </span></strong>' : '© <span>Copyright</span> <strong class="px-1 sitename">Hemmat Alalam</strong> <span>All Rights Reserved</span>';
+    }
+    var credits = document.querySelector('.credits');
+    if(credits) {
+      credits.innerHTML = ar ? 'تصميم <a href="https://www.behance.net/Ebrahim_Abdulhabeb" target="_blank">AR.Coder</a>' : 'Designed by <a href="https://www.behance.net/Ebrahim_Abdulhabeb" target="_blank">AR.Coder</a>';
+    }
+    // Font family
+    document.body.style.fontFamily = ar ? 'Tahoma, Arial, sans-serif' : '';
+  }
+  langToggle.addEventListener('click', function(){ setLanguage(!isArabic); });
+  langToggleMobile.addEventListener('click', function(){ setLanguage(!isArabic); });
+
+  // نافذة الموبايل الجانبية
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const closeMenu = document.getElementById('close-menu'); // may be null if removed
+  menuBtn.addEventListener('click', function() {
+    mobileMenu.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+  if(closeMenu) {
+    closeMenu.addEventListener('click', function() {
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  }
+  // إغلاق النافذة عند الضغط خارجها
+  mobileMenu.addEventListener('click', function(e) {
+    if(e.target === mobileMenu) {
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Hero slider rotation (no per-slide messages)
+  (function() {
+    const slides = Array.from(document.querySelectorAll('.hero-slide'));
+    if(!slides.length) return;
+    let idx = slides.findIndex(s => s.classList.contains('show'));
+    if(idx === -1) idx = 0;
+    setInterval(() => {
+      slides[idx].classList.remove('show');
+      idx = (idx + 1) % slides.length;
+      slides[idx].classList.add('show');
+    }, 5000);
+  })();
+</script>
+<script>
+  // Remove or hide portfolio items with empty or broken images to avoid blank thumbnails
+  (function cleanupPortfolioImages(){
+    // Run after load to ensure image natural sizes are available
+    window.addEventListener('load', function(){
+      const items = document.querySelectorAll('.portfolio-item');
+      items.forEach(item => {
+        const img = item.querySelector('img');
+        if(!img) {
+          item.style.display = 'none';
+          return;
+        }
+        const src = (img.getAttribute('src') || '').trim();
+        if(!src) {
+          item.style.display = 'none';
+          return;
+        }
+        // Hide if image failed to load
+        img.addEventListener('error', function(){ item.style.display = 'none'; });
+        // On load, check for unusually small images (placeholders)
+        img.addEventListener('load', function(){
+          try {
+            if(typeof img.naturalWidth === 'number' && img.naturalWidth > 0 && img.naturalWidth < 20) {
+              item.style.display = 'none';
+            }
+          } catch(e) { /* ignore */ }
+        });
+        // As a final safety: if src points to an SVG placeholder filename that's empty, hide
+        if(/asset\s*11|asset\s*12|asset\s*13/i.test(src) && src.toLowerCase().endsWith('.svg')){
+          // allow SVGs if they have content, otherwise rely on load/error handlers
+        }
+      });
+    });
+  })();
+</script>
+<style>
+header a, footer a {
+    color: #fff !important;
+}
+header a:hover, footer a:hover {
+    color: #ff6600 !important;
+}
+</style>
+<!-- End Custom Link Styles -->
+</html>
